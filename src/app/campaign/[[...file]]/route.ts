@@ -17,7 +17,7 @@ export async function GET(
   const { file } = await params;
   if (
     siteMode() !== "hooves" ||
-    (file && (file.length !== 1 || !/^[0-3]-(480|768)\.webp$/.test(file[0])))
+    (file && (file.length !== 1 || !/^([0-3]-(480|768)|[4-6]-508)\.webp$/.test(file[0])))
   ) {
     return new Response(null, { status: 404, headers });
   }

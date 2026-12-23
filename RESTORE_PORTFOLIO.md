@@ -32,7 +32,7 @@ Vercel 프로젝트 `maniabangs-projects/new-hompage`의 Production 환경변수
 
 ## 후브스 임시 시연 준비
 
-서버 전용 소문자 `hooves=true`는 위 두 모드보다 우선한다. 미설정 또는 다른 값이면 기존 SITE_MODE를 그대로 따른다. 전환 플래그는 인증 수단이 아니다. 시연 중 루트와 /campaign 및 시안 이미지 8개는 해당 배포에 접근 가능한 방문자에게 공개된다. 검색 제외와 캐시 금지 헤더는 접근을 제한하지 않는다. 작업실 화면과 API는 차단한다.
+서버 전용 소문자 `hooves=true`는 위 두 모드보다 우선한다. 미설정 또는 다른 값이면 기존 SITE_MODE를 그대로 따른다. 전환 플래그는 인증 수단이 아니다. 시연 중 루트와 /campaign 및 시안 이미지 11개는 해당 배포에 접근 가능한 방문자에게 공개된다. 검색 제외와 캐시 금지 헤더는 접근을 제한하지 않는다. 작업실 화면과 API는 차단한다.
 
 운영 대상은 maniabangs-projects/new-hompage의 kwanghoon.dev다. 승인 후 Production에서만 전환하고 기존 SITE_MODE와 작업실 설정은 유지한다. 자동 만료는 없다. 수동 복귀 시 Production에서 hooves를 제거하거나 false로 변경하고 SITE_MODE=portfolio를 확인한 후 새로 배포한다. 긴급 복귀는 도메인을 전환 직전 정상 배포로 되돌린 뒤 플래그도 해제한다. 이전 시연 배포의 고유 URL은 독립적이므로 공개 종료가 필요하면 별도 확인한다.
 

@@ -20,8 +20,8 @@ for (const port of [4341, 4342, 4343]) {
   const expected = port === 4341 ? 200 : 404;
   await check(port, "/campaign", expected);
   await check(port, "/campaign/index.html", 404);
-  for (const frame of [0, 1, 2, 3]) {
-    for (const width of [480, 768]) {
+  for (const frame of [0, 1, 2, 3, 4, 5, 6]) {
+    for (const width of frame < 4 ? [480, 768] : [508]) {
       const result = await check(port, "/campaign/" + frame + "-" + width + ".webp", expected);
       if (expected === 200) {
         assert.equal(result.headers.get("content-type"), "image/webp");

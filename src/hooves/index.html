@@ -1,0 +1,248 @@
+<!doctype html><html lang="ko"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Hooves — After Rain</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#272523;color:white;font:14px Arial,sans-serif;--pad:clamp(20px,3vw,64px)}
+button,a{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:10px;min-height:46px}
+svg{fill:none;stroke:currentColor;stroke-width:1.45;width:23px;height:23px}
+header,footer{position:absolute;inset:0 0 auto;padding:20px var(--pad);display:flex;justify-content:space-between;align-items:center;z-index:1}
+header{background:linear-gradient(#0005,transparent);height:116px;padding-bottom:50px}
+.logo{position:absolute;left:50%;transform:translateX(-50%);font:44px/1 'Times New Roman',serif;letter-spacing:-.075em}
+main{display:flex;height:100svh;overflow-x:auto;scrollbar-width:none;scroll-snap-type:x mandatory;min-height:440px}
+.photo{flex:0 0 50%;position:relative;overflow:hidden;scroll-snap-align:start;container-type:size}
+.photo img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;display:block}
+.photo:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 48%,#110e0c8a)}
+footer{top:auto;bottom:0;align-items:flex-end;padding-bottom:calc(var(--pad) + env(safe-area-inset-bottom));pointer-events:none}
+footer button{pointer-events:auto}
+small{font:11px Arial;letter-spacing:.105em;text-transform:uppercase}
+h1{font:normal clamp(78px,9.5vw,200px)/1 'Times New Roman',serif;letter-spacing:-.07em;margin:12px 0 22px -.04em}
+h1 i{font-weight:400}
+.cta{border-bottom:1px solid;gap:40px;font-size:16px;justify-content:space-between}
+.cta:hover svg{transform:translate(3px,-3px)}
+.scene{text-align:right}
+
+.scene{display:flex;gap:14px;align-items:center}
+.scene button{width:46px;justify-content:center;border:1px solid #ffffff70;border-radius:100%}
+.scene button:hover{background:#ffffff22}
+.studio{background:#000}
+.object img{object-fit:contain;height:95%;margin-top:2.5cqh;clip-path:inset(0 0 0 1%)}
+.object:after{display:none}
+@media(min-width:761px){.second{scroll-snap-align:none}}
+@media(max-width:760px){.object img{transform:translateY(-7%)}.scene{position:absolute;right:var(--pad);gap:6px}header button{min-width:44px}}
+@media(prefers-reduced-motion:no-preference){
+.active img{animation:cut .45s ease-out}
+@keyframes cut{from{filter:brightness(.45)}to{filter:brightness(1)}}
+}
+dialog{margin:0 0 0 auto;width:min(610px,100%);max-width:none;height:100dvh;max-height:none;border:none;background:#f6f5f0;color:#1c1b18;padding:0 var(--pad) 30px}
+dialog::backdrop{background:#15141077}
+.bar,.row,.category{display:flex;align-items:center;justify-content:space-between}
+.bar{height:85px;border-bottom:1px solid #c9c7bf;margin-bottom:30px}
+.bar button,.save{justify-content:center;min-width:44px}
+.category{width:100%;font:normal clamp(42px,5vw,68px)/1.15 'Times New Roman',serif;letter-spacing:-.06em;padding:10px 0;border-bottom:1px solid #d9d7ce}
+.category:hover,.row a:hover{color:#873f2d}
+.category small{margin-left:auto;margin-right:15px}
+.row{border-top:1px solid #cccac3;padding:12px 0;gap:12px}
+.row a{flex:1;justify-content:space-between;line-height:1.4}
+.row span small{display:block;margin-top:6px;color:#665f58}
+.row svg{flex-shrink:0;width:18px}
+.swatch{width:26px;height:35px}
+h2{font:normal 48px/1 'Times New Roman',serif;letter-spacing:-.05em;margin:0 0 25px}
+p{font:13px/1.7 Arial;color:#666058;word-break:keep-all;margin:25px 0}
+[aria-pressed=true] svg{fill:currentColor}
+dialog[open]{animation:enter .32s ease-out}
+@keyframes enter{from{transform:translateX(30px);opacity:.4}}
+@media(max-width:760px){
+header{padding-top:10px;height:96px}
+.logo{font-size:36px}
+header span{display:none}
+main{overflow-x:auto;scrollbar-width:none}
+.photo{flex:0 0 100%}
+.scene small{display:none}
+.scene button{display:flex;min-width:46px;justify-content:center}
+h1{font-size:clamp(55px,16vw,96px);margin:10px 0}
+footer{padding-bottom:calc(28px + env(safe-area-inset-bottom))}
+.cta{gap:24px;font-size:14px}
+.bar{height:70px}
+}
+@media(prefers-reduced-motion:reduce){dialog[open]{animation:none}}
+
+.dock{display:none}
+button:focus-visible,a:focus-visible{outline:3px solid #ed9967;outline-offset:2px}
+@media(max-width:760px){
+ body{--safe:max(env(safe-area-inset-bottom,0px),var(--test-safe,0px));--edge:max(env(safe-area-inset-left),env(safe-area-inset-right),16px)}
+ main{height:100dvh;min-height:0;flex-direction:column;scroll-snap-type:y mandatory;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain}
+ .photo{width:100%;scroll-snap-stop:always}
+ .photo:after{background:linear-gradient(transparent 40%,#000b)}
+ .object img{height:76%;margin:0;transform:none;object-position:center}
+ header{height:calc(82px + env(safe-area-inset-top));padding:env(safe-area-inset-top) var(--edge) 0;pointer-events:none}
+ header button,.scene,.cta{display:none}
+ .logo{font-size:39px}
+ footer{padding:0 20px calc(112px + var(--safe))}
+ h1{margin:5px 0;font-size:clamp(49px,15vw,80px)}
+ .dock{display:flex;position:fixed;align-items:center;justify-content:space-around;z-index:2;bottom:calc(14px + var(--safe));left:50%;transform:translateX(-50%);width:min(calc(100% - 2 * var(--edge)),394px);height:72px;padding:0 7px;color:white;border-radius:42px;border:1px solid #ffffff55;box-shadow:inset 0 1px 1px #ffffff27,0 6px 24px #0004;background:#191818cf;backdrop-filter:blur(20px) saturate(140%)}
+ .dock button{position:relative;flex:1;flex-direction:column;justify-content:center;gap:0;min-width:46px;min-height:48px}
+ .dock span{font:11px/1 Arial;overflow:hidden;max-height:20px;padding-top:6px}
+ .dock b{position:absolute;top:2px;right:12%;font:10px Arial}
+ .compact .dock{width:min(254px,100% - 2 * var(--edge));height:56px}
+ .compact .dock span{max-height:0;padding-top:0}
+ .compact footer{padding-bottom:calc(83px + var(--safe))}
+ .compact h1{font-size:38px}
+ .compact .dock:focus-within{border-color:white}
+ dialog{padding:env(safe-area-inset-top) var(--edge) calc(30px + var(--safe))}
+ .bar{position:sticky;top:0;background:#f6f5f0;z-index:1}
+ dialog .cta{display:flex}
+}
+@media(max-width:760px) and (max-height:510px){
+ h1,.compact h1{font-size:32px}
+ footer small{display:none}
+ .logo{font-size:26px}
+ header{height:45px}
+}
+@media(max-width:760px) and (prefers-reduced-motion:no-preference){
+ .dock, .dock span, footer, h1{transition:width .28s,height .28s,padding .28s,max-height .28s,font-size .28s}
+}
+@media(prefers-reduced-motion:reduce){
+ main{scroll-snap-type:none}
+ *{transition:none!important;animation:none!important}
+}
+
+.notice{display:block;width:fit-content;margin:0 0 10px;padding:5px 8px;color:white;background:#111c;font:12px/1.4 Arial,sans-serif;letter-spacing:0;border-radius:4px}
+@media(max-width:760px){.notice{font-size:11px;margin-bottom:6px}}
+</style>
+<header><button id="menu" aria-label="메뉴"><svg viewBox="0 0 24 24"><path d="M0 9H24M0 15H24"/></svg><span>Index</span></button>
+<div class="logo">Hooves</div>
+<button id="saved" aria-label="저장한 상품"><svg viewBox="0 0 24 24"><path d="M5 3H19V21L12 16L5 21Z"/></svg><span>Saved</span><b id="count">0</b></button></header>
+<main aria-label="After Rain 콘셉트 이미지">
+<div class="photo studio" role="img" aria-label="모델 클로즈업"><img width="768" height="1024" alt="" decoding="async" sizes="(max-width:760px) 100vw, 50vw" fetchpriority="high" srcset="/campaign/0-480.webp 480w, /campaign/0-768.webp 768w" src="/campaign/0-768.webp"></div>
+<div class="photo second studio object" role="img" aria-label="가죽 재킷 콘셉트 단독 컷"><img width="768" height="1024" alt="" decoding="async" sizes="(max-width:760px) 100vw, 50vw" data-frame="1"></div>
+<div class="photo" role="img" aria-label="가죽 재킷을 입은 모델의 옆모습"><img width="768" height="1024" alt="" decoding="async" sizes="(max-width:760px) 100vw, 50vw" data-frame="2"></div>
+<div class="photo second" role="img" aria-label="비가 그친 거리를 걷는 카키색 파카 차림의 모델"><img width="768" height="1024" alt="" decoding="async" sizes="(max-width:760px) 100vw, 50vw" data-frame="3"></div></main>
+<footer><div><span class="notice">AI 생성 시안 · 실제 상품 사진이 아닙니다</span><small>Fall / Winter 2026</small><h1>After <i>Rain</i></h1>
+<button class="cta">Explore the edit <svg viewBox="0 0 24 24"><path d="M4 20L20 4M5 4H20V19"/></svg></button></div>
+<div class="scene"><small aria-live="polite">01 / 02</small>
+<button aria-label="이전 컷"><svg viewBox="0 0 24 24"><path d="M21 12H3M11 4L3 12L11 20"/></svg></button>
+<button aria-label="다음 컷"><svg viewBox="0 0 24 24"><path d="M3 12H21M13 4L21 12L13 20"/></svg></button></div></footer>
+<nav class="dock" aria-label="캠페인 메뉴">
+<button aria-label="메뉴"><svg viewBox="0 0 24 24"><path d="M2 8H22M2 16H22"/></svg><span>Index</span></button>
+<button aria-label="상품 보기"><svg viewBox="0 0 24 24"><path d="M4 8H20L21 21H3ZM8 10V7a4 4 0 0 1 8 0V10"/></svg><span>Pieces</span></button>
+<button aria-label="저장한 상품"><svg viewBox="0 0 24 24"><path d="M5 3H19V21L12 16L5 21Z"/></svg><span>Saved</span><b></b></button>
+<button aria-label="다음 컷"><svg viewBox="0 0 24 24"><path d="M12 2V22M4 14L12 22L20 14"/></svg><span>Next</span></button>
+</nav>
+<dialog aria-label="Hooves 상품 탐색"><div class="bar"><button id="back">Index</button><button id="close" aria-label="닫기"><svg viewBox="0 0 24 24"><path d="M4 4L20 20M20 4L4 20"/></svg></button></div><section></section></dialog>
+<script>
+const $=s=>document.querySelector(s)
+const dialog=$('dialog'), content=$('section'), main=$('main')
+const pieces=[
+ ['Outerwear','Biker Suede Shearling Jacket','Black','#222','biker-suede-shearling-jacket-black/762'],
+ ['Outerwear','Field Bomber Padded N2B Jacket','Khaki','#65654e','field-bomber-padded-n2b-jacket-khaki/765'],
+ ['Tops','Braided Wool Knit Zip Up','Black','#202020','braided-wool-knit-zip-up-black/761'],
+ ['Tops','Line-Stitch Terry Long Sleeve','Ivory','#e4dfce','line-stitch-terry-long-sleeve-ivory/751'],
+ ['Bottoms','Wild Leather Flap Denim Pants','Vintage Blue','#67778b','wild-leather-flap-denim-pantsvintage-blue/714'],
+ ['Bottoms','Fatigue Utility Pants','Navy','#262c40','fatigue-utility-pants-navy/748']
+]
+const selected=new Set()
+try{
+ const saved=JSON.parse(sessionStorage.getItem('hooves.saved.v1')||'[]')
+ for(const piece of pieces) if(saved.includes(piece[4])) selected.add(piece[4])
+}catch{/* Storage is optional. */}
+const arrow=$('.cta svg').outerHTML
+function show(view){
+ $('#back').textContent=view==='Index'?'Hooves':'← Index'
+ content.innerHTML=''
+ if(view==='Index'){
+  for(const name of ['All pieces','Outerwear','Tops','Bottoms','Saved']){
+   const btn=document.createElement('button')
+   btn.className='category'
+   btn.innerHTML=name+'<small>'+String(items(name).length).padStart(2,'0')+'</small>'+arrow
+   btn.onclick=()=>show(name)
+   content.append(btn)
+  }
+ }else{
+  content.innerHTML='<h2>'+view+'</h2>'
+  for(const [,title,color,hex,url] of items(view)){
+   const row=document.createElement('div')
+   row.className='row'
+   row.innerHTML='<i class="swatch" style="background:'+hex+'"></i><a target="_blank" rel="noopener noreferrer" href="https://hooves.kr/product/'+url+'/category/1/display/2/"><span>'+title+'<small>'+color+'</small></span>'+arrow+'</a><button class="save" aria-label="'+title+' 저장">'+$('#saved svg').outerHTML+'</button>'
+   const btn=row.querySelector('button')
+   btn.ariaPressed=String(selected.has(url))
+   btn.onclick=()=>{
+    if(selected.has(url)) selected.delete(url)
+    else selected.add(url)
+    try{sessionStorage.setItem('hooves.saved.v1',JSON.stringify([...selected]))}catch{/* Keep in memory. */}
+    $('#count').textContent=selected.size; $('.dock b').textContent=selected.size||''
+    btn.ariaPressed=String(selected.has(url))
+    if(view==='Saved'){show(view);$('#back').focus()}
+   }
+   content.append(row)
+  }
+  if(!items(view).length)content.innerHTML+='<p>저장한 상품이 없습니다. 북마크를 눌러 이 탭에 보관하세요.</p><button class="cta">All pieces →</button>'
+  if(content.querySelector('.cta')) content.querySelector('.cta').onclick=()=>show('All pieces')
+ }
+ content.insertAdjacentHTML('beforeend','<p>상품명은 Hooves 공식몰 기준이며 상품을 누르면 공식몰이 새 탭에서 열립니다. 시안의 이미지는 AI로 제작한 콘셉트 컷입니다.</p>')
+ if(!dialog.open)dialog.showModal()
+ dialog.scrollTop=0
+}
+function items(name){return pieces.filter(([type,,,,url])=>name==='Saved'?selected.has(url):name==='All pieces'||type===name)}
+$('#count').textContent=selected.size; $('.dock b').textContent=selected.size||''
+$('#menu').onclick=()=>show('Index')
+$('#saved').onclick=()=>show('Saved')
+$('.cta').onclick=()=>show('All pieces')
+$('#close').onclick=()=>dialog.close()
+$('#back').onclick=()=>$('#back').textContent==='Hooves'?dialog.close():show('Index')
+dialog.onclick=e=>{if(e.clientX<dialog.getBoundingClientRect().left)dialog.close()}
+const mobile=matchMedia('(max-width:760px)')
+
+const frames=Array.from(main.querySelectorAll('img'))
+function loadFrame(i){
+ const img=frames[i]
+ if(!img||img.hasAttribute('src'))return
+ img.srcset='/campaign/'+i+'-480.webp 480w, /campaign/'+i+'-768.webp 768w'
+ img.src='/campaign/'+i+'-768.webp'
+}
+if(!mobile.matches)loadFrame(1)
+if('IntersectionObserver' in window){
+ const observer=new IntersectionObserver(entries=>{
+  for(const entry of entries)if(entry.isIntersecting){
+   loadFrame(Number(entry.target.dataset.frame))
+   observer.unobserve(entry.target)
+  }
+ },{root:main,threshold:0.01})
+ frames.slice(1).forEach(img=>observer.observe(img))
+}else frames.forEach((_,i)=>loadFrame(i))
+const total=()=>mobile.matches?4:2
+const current=()=>mobile.matches?Math.round(main.scrollTop/main.clientHeight):Math.round(main.scrollLeft/main.clientWidth)
+document.querySelectorAll('.dock button').forEach((b,i)=>b.onclick=()=>i===3?move(1):show(['Index','All pieces','Saved'][i]))
+let last=0
+const reduced=matchMedia('(prefers-reduced-motion:reduce)')
+function resizeDock(){
+ const y=main.scrollTop
+ if(!mobile.matches||reduced.matches||getComputedStyle(main).scrollSnapType==='none'||y<12)document.body.classList.remove('compact')
+ else if(Math.abs(y-last)>10)document.body.classList.toggle('compact',y>last)
+ if(Math.abs(y-last)>10||y<12)last=y
+}
+reduced.onchange=resizeDock
+function move(delta){
+ const index=(current()+delta+total())%total()
+ loadFrame(index*4/total())
+ if(!mobile.matches)loadFrame(index*2+1)
+ main.scrollTo({left:mobile.matches?0:index*main.clientWidth,top:mobile.matches?index*main.clientHeight:0,behavior:'instant'})
+}
+document.querySelectorAll('.scene button').forEach((b,i)=>b.onclick=()=>move(i?1:-1))
+document.addEventListener('keydown',e=>{
+ if(dialog.open)return
+ if(['ArrowRight','ArrowLeft','ArrowDown','ArrowUp'].includes(e.key)){
+  e.preventDefault()
+  move(['ArrowRight','ArrowDown'].includes(e.key)?1:-1)
+ }
+})
+function sync(){
+ resizeDock()
+ $('.scene small').textContent='0'+(current()+1)+' / 0'+total()
+ Array.from(main.children).forEach((el,i)=>el.classList.toggle('active',Math.floor(i*total()/4)===current()))
+}
+main.onscroll=sync
+window.onresize=sync
+sync()
+</script></html>

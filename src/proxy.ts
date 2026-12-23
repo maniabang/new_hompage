@@ -3,11 +3,17 @@ import { siteMode } from "@/lib/site-mode";
 
 export function proxy(request: NextRequest) {
   const path = request.nextUrl.pathname;
-  const cutdesk = siteMode() === "cutdesk";
+  const mode = siteMode();
+  const cutdesk = mode === "cutdesk";
   const privateRoute = path === "/api" || path.startsWith("/api/") || path === "/cutdesk" || path.startsWith("/cutdesk/") || path.startsWith("/brand/");
   const portfolioImage = ["/icon", "/apple-icon", "/opengraph-image", "/twitter-image", "/favicon.svg"].includes(path);
-  if ((!cutdesk && privateRoute) || (cutdesk && portfolioImage)) {
+  if ((!cutdesk && privateRoute) || (mode !== "portfolio" && portfolioImage)) {
     return new NextResponse(null, { status: 404, headers: { "Cache-Control": "no-store", "X-Robots-Tag": "noindex, nofollow" } });
+  }
+  if (mode === "hooves" && path === "/") {
+    const target = request.nextUrl.clone();
+    target.pathname = "/campaign";
+    return NextResponse.rewrite(target);
   }
   if (cutdesk) {
     const target = request.nextUrl.clone();

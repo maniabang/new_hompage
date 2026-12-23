@@ -62,7 +62,7 @@ header{top:env(safe-area-inset-top);pointer-events:none}
  .stage:after{background:linear-gradient(#0009,transparent 16%,transparent 44%,#000d 94%)}
  .look .product{padding-bottom:19dvh}
  header{height:auto;padding:10px max(14px,env(safe-area-inset-left));font-size:13px}
- footer{bottom:calc(var(--safe) + 16px);display:block;padding:0 max(18px,env(safe-area-inset-left))}
+ footer{bottom:calc(var(--safe) + 100px);display:block;padding:0 max(18px,env(safe-area-inset-left))}
  h1{font-size:clamp(52px,15vw,88px);margin:8px 0 10px}
  #caption{display:none}
  dialog{padding:env(safe-area-inset-top) var(--pad) calc(30px + var(--safe))}
@@ -87,10 +87,7 @@ header{top:env(safe-area-inset-top);pointer-events:none}
 .controls{display:flex;align-items:center;gap:20px}
 #toggle{width:46px;height:46px;border:1px solid #ffffff70;border-radius:50%;background:#100e0d40;backdrop-filter:blur(10px)}
 #toggle:hover{background:#ffffff28}
-@media(max-width:760px){
- .controls{position:absolute;right:max(18px,env(safe-area-inset-right));bottom:10px}
- footer>div:first-child{padding-right:52px}
-}
+
 #toggle svg{fill:currentColor;stroke:none;width:15px}
 .bar{gap:22px;height:84px;font-size:19px}
 #close{margin-left:auto;font-size:14px}
@@ -100,15 +97,52 @@ header{top:env(safe-area-inset-top);pointer-events:none}
 .filters button{min-width:40px}
 .lookRow{width:100%;display:grid;grid-template-columns:auto 1fr auto;text-align:left;gap:20px;border-top:1px solid #d5d2ca;padding:12px 0;font:clamp(23px,3vw,34px)/1 'Times New Roman',serif;letter-spacing:-.04em}
 .lookRow img{width:clamp(65px,8vw,90px);height:clamp(86px,11vw,112px);object-fit:cover;object-position:50% 15%;background:#161616}
-.lookRow[aria-current=true] small{border-bottom:2px solid;padding-bottom:4px}
+.lookRow[aria-current=true]:after{content:'';width:6px;height:6px;border-radius:50%;background:#813e2e}
 .lookRow:hover,.row a:hover{color:#873f2d}
 .row a{justify-content:flex-start}
 .save{font-size:13px}
 .save[aria-pressed=true]{text-decoration:underline;text-underline-offset:5px}
 .empty{padding:32px 0;text-align:center;border-top:1px solid #c9c7bf}
 @media(max-width:760px){
- .primary{font-size:14px}
- .bar{height:66px}
+ header{justify-content:center;padding-block:17px}
+ .primary,.bar{
+  --glass-width:min(324px,100vw - 36px);
+  position:fixed;inset:auto auto calc(var(--safe) + 16px) 50%;
+  transform:translateX(-50%);z-index:5;pointer-events:auto;
+  width:var(--glass-width);height:64px;padding:7px 8px;gap:3px;
+  border:1px solid #ffffff57;border-radius:50px;
+  background:linear-gradient(165deg,#ffffff2c,transparent 44%,#ffffff0c 68%,#ffffff24),#231f1b8f;
+  -webkit-backdrop-filter:blur(22px) saturate(165%);
+  backdrop-filter:blur(22px) saturate(165%);
+  box-shadow:0 8px 28px #0002,inset 0 1px 1px #ffffff61,inset 0 -1px 2px #ffffff35;
+  color:white;font:500 16px/1 Arial;letter-spacing:-.02em
+ }
+ .primary [data-panel],.bar [data-panel]{flex:1;border-radius:36px;color:white;min-height:46px}
+ .primary button:after,.bar button:after{display:none}
+ .bar button[aria-pressed=true]{color:#26221f;background:#f6f5f0}
+ .primary button:active{background:#ffffff30;box-shadow:inset 0 1px 1px #fff6}
+ .primary #toggle,.bar #close{width:48px;height:48px;border:none;background:#fff2;box-shadow:inset 0 1px 1px #ffffff59;border-radius:50%;font-size:12px;backdrop-filter:none}
+ .primary #toggle:active,.bar #close:active{background:#fff4}
+ .primary [data-panel]+[data-panel]:before{content:"";position:absolute;left:-2px;height:16px;width:1px;background:#fff5}
+ dialog{padding-bottom:calc(108px + var(--safe));scroll-padding-bottom:calc(100px + var(--safe));scroll-padding-top:64px}
+ dialog .bar{background-color:#332e29cf}
+ dialog .bar button:not([aria-pressed=true]){color:#fffd}
+ dialog .bar :focus-visible{outline-color:white}
+ dialog .panelHead{position:sticky;top:0}
+ .filters{position:sticky;top:0;background:#f6f5f0;z-index:1}
+ dialog section{padding-top:4px}
+ .primary.moving{width:min(264px,100vw - 46px);height:56px}
+ @media(prefers-reduced-motion:no-preference){
+  .primary{transition:width .32s cubic-bezier(.2,.8,.25,1),height .32s ease}
+  dialog[open]{animation:none}
+  dialog[open] section{animation:revealMobile .2s ease-out}
+  @keyframes revealMobile{from{opacity:.55;transform:translateY(5px)}}
+ }
+ @media(max-height:510px){
+  footer{bottom:calc(var(--safe) + 78px)}
+  .primary,.bar{bottom:calc(var(--safe) + 8px);height:56px}
+ }
+
  .filters{font-size:clamp(12px,3.6vw,14px)}
  .lookRow{gap:12px}
 }
@@ -121,8 +155,8 @@ dialog :focus-visible{outline:2px solid #773d2b;outline-offset:-2px}
 .filters button{font-variant-numeric:tabular-nums;min-width:44px}
 .row,.lookRow{transition:background-color .16s ease}
 .lookRow img{background:#dfdbd3}
-.lookRow[aria-current=true] small,.save[aria-pressed=true]{color:#813e2e}
-.lookRow small{font-variant-numeric:tabular-nums}
+.save[aria-pressed=true]{color:#813e2e}
+
 .row a{min-width:0;overflow-wrap:anywhere}
 .swatch{flex:none}
 @media(hover:hover){
@@ -251,7 +285,7 @@ function show(panel){
    button.className='lookRow'
    button.ariaCurrent=String(i===current)
    const id=cut.look
-   button.innerHTML='<img alt="" src="/campaign/'+id+(id<4?'-480.webp':'-508.webp')+'"><span>'+cut.title+'</span><small>0'+(i+1)+'</small>'
+   button.innerHTML='<img alt="" src="/campaign/'+id+(id<4?'-480.webp':'-508.webp')+'"><span>'+cut.title+'</span>'
    button.onclick=()=>{closePanel(true,false);go(i)}
    content.append(button)
   })
@@ -375,6 +409,12 @@ const cuts=[
 ]
 const reduced=matchMedia('(prefers-reduced-motion: reduce)')
 const rail=$('.steps'),toggle=$('#toggle'),timeline=$('.timeline')
+function placePlayback(){
+ const target=mobile.matches?primary:$('.controls')
+ target.append(toggle)
+}
+placePlayback()
+mobile.addEventListener('change',placePlayback)
 let current=0,playing=false,scrollFrame=0,waiting=0
 // Switch only after decode. Never clear a pane while its replacement is pending.
 const ready=new WeakSet()
@@ -500,7 +540,7 @@ timeline.addEventListener('animationend',e=>{
  if(e.animationName==='progress'&&playing&&e.target===timeline.children[current])go(current+1,true)
 })
 // Recenter after snapping, never during a swipe. Older browsers lack scrollend.
-let settleTimer
+let settleTimer,dockTimer
 function settled(){
  clearTimeout(settleTimer)
  const position=rail.scrollTop/rail.clientHeight
@@ -510,6 +550,11 @@ function settled(){
 }
 rail.addEventListener('scroll',()=>{
  queuePaint()
+ if(mobile.matches&&!playing&&!reduced.matches){
+  primary.classList.add('moving')
+  clearTimeout(dockTimer)
+  dockTimer=setTimeout(()=>primary.classList.remove('moving'),340)
+ }
  if(!('onscrollend' in rail)){
   clearTimeout(settleTimer)
   settleTimer=setTimeout(settled,160)

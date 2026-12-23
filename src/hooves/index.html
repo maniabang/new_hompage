@@ -15,18 +15,6 @@ footer button{pointer-events:auto}
 small{font:11px Arial;letter-spacing:.105em;text-transform:uppercase}
 h1{font:normal clamp(78px,9.5vw,200px)/1 'Times New Roman',serif;letter-spacing:-.07em;margin:12px 0 0 -.04em}
 h1 i{font-weight:400}
-dialog{margin:0 0 0 auto;width:min(610px,100%);max-width:none;height:100dvh;max-height:none;border:none;background:#f6f5f0;color:#1c1b18;padding:0 var(--pad) 30px}
-dialog::backdrop{background:#15141077}
-.bar,.row{display:flex;align-items:center;justify-content:space-between}
-.bar button,.save{justify-content:center;min-width:44px}
-.row{border-top:1px solid #cccac3;padding:12px 0;gap:12px}
-.row a{flex:1;justify-content:space-between;line-height:1.4}
-.row span small{display:block;margin-top:6px;color:#665f58}
-.row svg{flex-shrink:0;width:18px}
-.swatch{width:26px;height:35px}
-[aria-pressed=true] svg{fill:currentColor}
-dialog[open]{animation:enter .32s ease-out}
-@keyframes enter{from{transform:translateX(30px);opacity:.4}}
 body{--safe:env(safe-area-inset-bottom,0px);background:#100e0d}
 main,.stage,.frame,.steps{position:absolute;inset:0}
 main{position:fixed;height:100dvh;isolation:isolate;overflow:hidden}
@@ -41,20 +29,8 @@ main{position:fixed;height:100dvh;isolation:isolate;overflow:hidden}
 .steps div{height:100%;scroll-snap-align:start;scroll-snap-stop:always}
 button,a{min-width:46px;justify-content:center;pointer-events:auto}
 button:focus-visible,a:focus-visible{outline:3px solid #ed9967;outline-offset:2px}
-header{top:env(safe-area-inset-top);pointer-events:none}
+header{z-index:2;top:env(safe-area-inset-top);pointer-events:none}
 #caption{font:italic 32px/1.1 'Times New Roman',serif;letter-spacing:-.035em}
-.timeline{display:flex;gap:5px;position:absolute;top:env(safe-area-inset-top);left:0;right:0;pointer-events:none;z-index:3}
-.timeline i{flex:1;background:#fff4;height:3px}
-.timeline i:before{display:block;content:"";height:100%;background:white;transform-origin:left;transform:scaleX(0)}
-.timeline .done:before{transform:scaleX(1)}
-.timeline .now:before{animation:progress 4s linear forwards;animation-play-state:paused}
-.playing .timeline .now:before{animation-play-state:running}
-@keyframes progress{to{transform:scaleX(1)}}
-@media(prefers-reduced-motion:no-preference){
- .detail .frame.focus:not(.texture){animation:push 5.6s ease-out both paused}
- .playing .detail .frame.focus:not(.texture){animation-play-state:running}
- @keyframes push{from{transform:scale(1.01)}to{transform:scale(1.085)}}
-}
 @media(max-width:760px){
  .detail{display:none}
  .stage{display:block}
@@ -65,7 +41,7 @@ header{top:env(safe-area-inset-top);pointer-events:none}
  footer{bottom:calc(var(--safe) + 100px);display:block;padding:0 max(18px,env(safe-area-inset-left))}
  h1{font-size:clamp(52px,15vw,88px);margin:8px 0 10px}
  #caption{display:none}
- dialog{padding:env(safe-area-inset-top) var(--pad) calc(30px + var(--safe))}
+
 }
 @media(max-height:550px){
  h1{font-size:42px;margin:4px 0}
@@ -73,123 +49,58 @@ header{top:env(safe-area-inset-top);pointer-events:none}
 }
 @media(prefers-reduced-motion:reduce){
  *,:before,:after{animation:none!important;transition:none!important}
- .timeline .now:before{transform:scaleX(1)}
+
 }
 
 .detail{background:url(data:image/webp;base64,UklGRn4AAABXRUJQVlA4IHIAAAAwBQCdASoYACAAPsFQoEqnpKMhsBgMAPAYCWIAuwA0b+I1fWv7gDbDRp0qfjI6M1vQoAD++RB3dFepp72Adle0utCrLkudCjjug+9uIF+K6TGPhGgdo/1e3Cm3Bl/7FitqvyazjkBK57MnGICulKiAAAA=) center 24% / cover}
 .look{background:url(data:image/webp;base64,UklGRpQAAABXRUJQVlA4IIgAAADwBQCdASoYADAAPsFSokunpKMhsBqoAPAYCWUAwNwWYnz2hZYKXWIMg+0jrqHiXS22TaRL7e6ZAAD+6+Eg5WZVl1tQoSdzdfiY5SrwuUyOr9Vy3/oe/uxUm4nZc0FaUQNn2zQ7TcmqG97966m16FstLK0dpxO+EsgJmy5CwXOMIj+N1OeTXgAA) center 9% / cover}
 
 .logo{font:clamp(34px,4vw,54px)/1 'Times New Roman',serif;letter-spacing:-.07em}
-.primary{display:flex;gap:clamp(14px,3vw,46px);font-size:16px}
-.primary button,.bar button,.filters button{position:relative}
-.primary button:after,.bar button:after,.filters button:after{content:'';position:absolute;bottom:7px;left:0;right:0;height:1px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .2s}
-.primary button:hover:after,.bar button[aria-pressed=true]:after,.filters button[aria-pressed=true]:after{transform:scaleX(1)}
-.controls{display:flex;align-items:center;gap:20px}
-#toggle{width:46px;height:46px;border:1px solid #ffffff70;border-radius:50%;background:#100e0d40;backdrop-filter:blur(10px)}
-#toggle:hover{background:#ffffff28}
-
-#toggle svg{fill:currentColor;stroke:none;width:15px}
-.bar{gap:22px;height:84px;font-size:19px}
-#close{margin-left:auto;font-size:14px}
-.panelHead{position:sticky;top:0;z-index:1;background:#f6f5f0}
-.filters{display:flex;justify-content:space-between;align-items:center;gap:4px;padding:8px 0;border-top:1px solid #c9c7bf;font-size:14px}
-.filters[hidden]{display:none}
-.filters button{min-width:40px}
-.lookRow{width:100%;display:grid;grid-template-columns:auto 1fr auto;text-align:left;gap:20px;border-top:1px solid #d5d2ca;padding:12px 0;font:clamp(23px,3vw,34px)/1 'Times New Roman',serif;letter-spacing:-.04em}
-.lookRow img{width:clamp(65px,8vw,90px);height:clamp(86px,11vw,112px);object-fit:cover;object-position:50% 15%;background:#161616}
-.lookRow[aria-current=true]:after{content:'';width:6px;height:6px;border-radius:50%;background:#813e2e}
-.lookRow:hover,.row a:hover{color:#873f2d}
-.row a{justify-content:flex-start}
-.save{font-size:13px}
-.save[aria-pressed=true]{text-decoration:underline;text-underline-offset:5px}
-.empty{padding:32px 0;text-align:center;border-top:1px solid #c9c7bf}
+nav{display:flex;align-items:center;pointer-events:auto;position:relative;gap:clamp(12px,2vw,36px);font-size:16px}
+.tab{display:flex;justify-content:center;position:relative;min-width:44px;gap:5px}
+.tab svg{display:none;stroke-linejoin:round;stroke-linecap:round}
+.tab:after{content:'';position:absolute;inset:auto 0 3px;height:1px;background:white;transform:scaleX(0);transition:transform .2s}
+.tab:is(:hover,:focus-visible,[aria-expanded=true]):after{transform:scaleX(1)}
+.panel{position:absolute;top:100%;right:0;width:100%;padding:12px;color:#221f1a;background:#f7f5ef;border-radius:18px;box-shadow:0 12px 42px #0003;max-height:calc(100dvh - 100px);overflow-y:auto;overscroll-behavior:contain;animation:lift .19s ease-out}
+@keyframes lift{from{opacity:.6;transform:translateY(5px)}}
+.panel:not([hidden]){display:grid;grid-template-columns:1fr 1fr}
+.panel :is(a,button){justify-content:flex-start;padding:0 14px;min-height:48px;border-radius:10px;font-size:15px;letter-spacing:-.02em}
+.panel :is(a,button):is(:hover,:focus-visible){background:#2119000c}
+.panel :focus-visible{outline-color:#764734;outline-offset:-2px}
+.panel small{grid-column:1/-1;border-top:1px solid #0002;padding:17px 14px 5px;margin-top:7px;color:#716859}
+.panel [aria-current=true]:after{content:'';width:5px;height:5px;border-radius:50%;background:#794a36}
+.panel img{width:28px;height:36px;object-fit:cover;border-radius:4px}
+@media(min-width:761px){
+ .mobileOnly{display:none}
+ #archive button{grid-column:1/-1}
+}
 @media(max-width:760px){
  header{justify-content:center;padding-block:17px}
- .primary,.bar{
-  --glass-width:min(324px,100vw - 36px);
-  position:fixed;inset:auto auto calc(var(--safe) + 16px) 50%;
-  transform:translateX(-50%);z-index:5;pointer-events:auto;
-  width:var(--glass-width);height:64px;padding:7px 8px;gap:3px;
-  border:1px solid #ffffff57;border-radius:50px;
-  background:linear-gradient(165deg,#ffffff2c,transparent 44%,#ffffff0c 68%,#ffffff24),#231f1b8f;
-  -webkit-backdrop-filter:blur(22px) saturate(165%);
-  backdrop-filter:blur(22px) saturate(165%);
-  box-shadow:0 8px 28px #0002,inset 0 1px 1px #ffffff61,inset 0 -1px 2px #ffffff35;
-  color:white;font:500 16px/1 Arial;letter-spacing:-.02em
+ nav{
+  position:fixed;bottom:calc(var(--safe) + 15px);left:50%;transform:translateX(-50%);
+  width:min(428px,100vw - 16px);border-radius:40px;padding:6px;gap:0;
+  background:linear-gradient(155deg,#fff2,transparent 50%,#fff1),#191613a8;
+  -webkit-backdrop-filter:blur(22px) saturate(165%);backdrop-filter:blur(22px) saturate(165%);
+  box-shadow:0 6px 26px #0003,inset 0 1px 2px #fff7,inset 0 -1px 1px #fff4;
+  transition:width .28s ease,padding .28s ease
  }
- .primary [data-panel],.bar [data-panel]{flex:1;border-radius:36px;color:white;min-height:46px}
- .primary button:after,.bar button:after{display:none}
- .bar button[aria-pressed=true]{color:#26221f;background:#f6f5f0}
- .primary button:active{background:#ffffff30;box-shadow:inset 0 1px 1px #fff6}
- .primary #toggle,.bar #close{width:48px;height:48px;border:none;background:#fff2;box-shadow:inset 0 1px 1px #ffffff59;border-radius:50%;font-size:12px;backdrop-filter:none}
- .primary #toggle:active,.bar #close:active{background:#fff4}
- .primary [data-panel]+[data-panel]:before{content:"";position:absolute;left:-2px;height:16px;width:1px;background:#fff5}
- dialog{padding-bottom:calc(108px + var(--safe));scroll-padding-bottom:calc(100px + var(--safe));scroll-padding-top:64px}
- dialog .bar{background-color:#332e29cf}
- dialog .bar button:not([aria-pressed=true]){color:#fffd}
- dialog .bar :focus-visible{outline-color:white}
- dialog .panelHead{position:sticky;top:0}
- .filters{position:sticky;top:0;background:#f6f5f0;z-index:1}
- dialog section{padding-top:4px}
- .primary.moving{width:min(264px,100vw - 46px);height:56px}
- @media(prefers-reduced-motion:no-preference){
-  .primary{transition:width .32s cubic-bezier(.2,.8,.25,1),height .32s ease}
-  dialog[open]{animation:none}
-  dialog[open] section{animation:revealMobile .2s ease-out}
-  @keyframes revealMobile{from{opacity:.55;transform:translateY(5px)}}
- }
- @media(max-height:510px){
-  footer{bottom:calc(var(--safe) + 78px)}
-  .primary,.bar{bottom:calc(var(--safe) + 8px);height:56px}
- }
-
- .filters{font-size:clamp(12px,3.6vw,14px)}
- .lookRow{gap:12px}
+ nav.moving:not(:focus-within):not(.open){width:min(372px,100vw - 24px);padding:4px}
+ nav.moving:not(:focus-within):not(.open) .tab{height:46px}
+ .tab{flex:1;flex-direction:column;min-width:0;height:56px;gap:4px;font:500 clamp(10px,2.85vw,12px)/1 Arial;letter-spacing:-.015em;border-radius:28px;transition:height .28s,color .18s}
+ .tab svg{display:block;width:21px;height:21px}
+ .tab:after{display:none}
+ .tab[aria-expanded=true]{color:#1c1815}
+ .tab:active{background:#fff2}
+ nav:before{content:'';position:absolute;left:6px;top:6px;width:calc((100% - 12px)/6);height:56px;border-radius:28px;background:#faf8f2;opacity:0;transform:translateX(var(--offset,0%));transition:transform .26s cubic-bezier(.2,.8,.25,1),opacity .15s}
+ nav.open:before{opacity:1}
+ .desktopOnly{display:none}
+ .panel{top:auto;bottom:calc(100% + 8px);border-radius:24px;padding:10px;max-height:calc(100dvh - 110px - var(--safe) - env(safe-area-inset-top))}
+ .panel :is(a,button){padding-inline:12px}
+ #archive button{grid-column:1/-1}
 }
-.primary button[aria-expanded=true]:after,.primary button:focus-visible:after{transform:scaleX(1)}
-.primary button[aria-expanded=true]{text-shadow:0 0 14px #fff5}
-dialog{overscroll-behavior:contain;scroll-padding-top:138px;pointer-events:auto}
-dialog :focus-visible{outline:2px solid #773d2b;outline-offset:-2px}
-.bar{justify-content:flex-start}
-.bar button:not([aria-pressed=true]),.filters button:not([aria-pressed=true]){color:#69655d}
-.filters button{font-variant-numeric:tabular-nums;min-width:44px}
-.row,.lookRow{transition:background-color .16s ease}
-.lookRow img{background:#dfdbd3}
-.save[aria-pressed=true]{color:#813e2e}
-
-.row a{min-width:0;overflow-wrap:anywhere}
-.swatch{flex:none}
-@media(hover:hover){
- .lookRow:hover,.row:hover{background:#ebe8e0}
- .filters button:hover,.bar button:hover,.save:hover{color:#813e2e}
-}
-@media(min-width:761px){
- header{height:clamp(68px,9vh,88px);padding-block:0;z-index:4}
- .primary{position:relative;height:100%;pointer-events:auto;align-items:center;gap:clamp(16px,2vw,34px)}
- .primary button{height:46px;padding-inline:6px}
- /* Bridge the diagonal path below the labels without covering either trigger. */
- .primary:has([aria-expanded=true]):before{content:'';position:absolute;right:0;bottom:-1px;width:clamp(420px,35vw,556px);height:calc(50% - 15px);z-index:1}
-
- .primary button:after{bottom:7px;left:6px;right:6px}
- dialog{position:absolute;inset:100% var(--pad) auto auto;width:clamp(420px,35vw,556px);height:auto;max-height:calc(100dvh - 110px - env(safe-area-inset-top));padding:0 26px 12px;margin:0;box-shadow:0 18px 50px #0003;scrollbar-width:thin;scroll-padding-top:114px}
- dialog[open]{animation:none}
- .bar{height:56px}
- .bar [data-panel]{display:none}
- .bar:before{content:attr(data-title);font:30px/1 'Times New Roman',serif;letter-spacing:-.05em}
- #close{font-size:13px}
- .filters{padding:3px 0}
- .lookRow{padding:9px 0;font-size:27px}
- .lookRow img{width:64px;height:80px}
- .row{padding:8px 0}
- .row,.lookRow{padding-inline:6px}
- @media(prefers-reduced-motion:no-preference){
-  dialog[open] section{animation:reveal .16s ease-out}
-  @keyframes reveal{from{opacity:.65;transform:translateY(-3px)}}
- }
-}
-@media(max-width:359px){
- dialog{padding-inline:14px}
- .filters{gap:2px}
+@media(max-height:510px) and (max-width:760px){
+ footer{bottom:calc(var(--safe) + 82px)}
+ nav{bottom:calc(var(--safe) + 8px)}
 }
 </style>
 <main aria-label="After Rain 패션 캠페인">
@@ -199,206 +110,100 @@ dialog :focus-visible{outline:2px solid #773d2b;outline-offset:-2px}
 </div>
 <div class="steps" aria-hidden="true" tabindex="-1"></div>
 <header><div class="logo">Hooves</div>
-<nav class="primary" aria-label="주요 메뉴">
-<button data-panel="Looks" aria-haspopup="dialog" aria-expanded="false" aria-controls="browse">Looks</button>
-<button data-panel="Shop" aria-haspopup="dialog" aria-expanded="false" aria-controls="browse">Shop</button>
+<nav aria-label="주요 메뉴">
+<button class="tab" data-panel="Shop" aria-expanded="false" aria-controls="shop">
+ <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 3a3 3 0 0 0 6 0l6 3-2 5-3-1v11H8V10l-3 1-2-5z"/></svg>Shop</button>
+<div class="panel" id="shop" hidden>
+ <a href="https://hooves.kr/product/list.html?cate_no=47">Shop All</a>
+ <a href="https://hooves.kr/product/list.html?cate_no=24">Outerwears</a>
+ <a href="https://hooves.kr/product/list.html?cate_no=25">Tops</a>
+ <a href="https://hooves.kr/product/list.html?cate_no=26">Shirts</a>
+ <a href="https://hooves.kr/product/list.html?cate_no=27">Bottoms</a>
+ <a class="mobileOnly" href="https://hooves.kr/product/list.html?cate_no=28">ACC</a>
+ <a href="https://hooves.kr/product/list.html?cate_no=51">Season Off</a>
+</div>
+<button class="tab" data-panel="Archive" aria-expanded="false" aria-controls="archive">
+ <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M12 4v16M6 8h3"/></svg>Archive</button>
+<div class="panel" id="archive" hidden>
+ <a href="https://hooves.kr/archive/editorial.html?cate_no=53">Editorial</a>
+ <a class="mobileOnly" href="https://hooves.kr/page/WORN_BY.html">Worn By</a>
+ <small>After Rain · Looks</small>
+</div>
+<button class="tab" data-panel="Brand" aria-expanded="false" aria-controls="brand">
+ <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 4h5M4 20h5M15 4h5M15 20h5M6.5 4v16M17.5 4v16M7 12h10"/></svg>Brand</button>
+<div class="panel" id="brand" hidden>
+ <a href="https://hooves.kr/page/about.html">About</a>
+ <a href="https://hooves.kr/page/stockist.html">Stockist</a>
+ <a href="https://hooves.kr/page/contact.html">Contact</a>
+</div>
+<a class="tab" href="https://hooves.kr/product/search.html">
+ <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>Search</a>
+<a class="tab desktopOnly" href="https://hooves.kr/member/login.html">Account</a>
+<button class="tab mobileOnly" data-panel="Account" aria-expanded="false" aria-controls="account">
+ <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="7" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Account</button>
+<div class="panel" id="account" hidden>
+ <a href="https://hooves.kr/member/login.html">Account</a>
+ <a href="https://hooves.kr/myshop/index.html">My</a>
+</div>
+<a class="tab" href="https://hooves.kr/order/basket.html">
+ <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 8h16l1 13H3zM8 10V6a4 4 0 0 1 8 0v4"/></svg>Bag</a>
 </nav>
-<dialog id="browse" aria-label="Hooves">
-<div class="panelHead"><div class="bar">
-<button data-panel="Looks">Looks</button><button data-panel="Shop">Shop</button>
-<button id="close" aria-label="닫기">Close</button></div>
-<nav class="filters" aria-label="상품 분류"></nav></div>
-<section></section></dialog>
 </header>
 <footer><div><small id="chapter">FW 26 / Leather</small><h1>After <i>Rain</i></h1></div>
-<div class="controls"><span id="caption">Oxblood Leather</span>
-<button id="toggle" aria-label="일시정지"></button>
-</div></footer>
-<div class="timeline" aria-hidden="true"></div>
+<span id="caption">Oxblood Leather</span></footer>
 </main>
 
 <script>
 const $=s=>document.querySelector(s)
-const dialog=$('dialog'), content=$('section'), main=$('main')
-const pieces=[
- ['Outerwear','Biker Suede Shearling Jacket','Black','#222','biker-suede-shearling-jacket-black/762'],
- ['Outerwear','Field Bomber Padded N2B Jacket','Khaki','#65654e','field-bomber-padded-n2b-jacket-khaki/765'],
- ['Tops','Braided Wool Knit Zip Up','Black','#202020','braided-wool-knit-zip-up-black/761'],
- ['Tops','Line-Stitch Terry Long Sleeve','Ivory','#e4dfce','line-stitch-terry-long-sleeve-ivory/751'],
- ['Bottoms','Wild Leather Flap Denim Pants','Vintage Blue','#67778b','wild-leather-flap-denim-pantsvintage-blue/714'],
- ['Bottoms','Fatigue Utility Pants','Navy','#262c40','fatigue-utility-pants-navy/748']
-]
-const selected=new Set()
-try{
- const saved=JSON.parse(sessionStorage.getItem('hooves.saved.v1')||'[]')
- for(const piece of pieces) if(saved.includes(piece[4])) selected.add(piece[4])
-}catch{/* Storage is optional. */}
-const filters=$('.filters')
-let category='All'
-const tabs=['All','Outerwear','Tops','Bottoms','Saved']
-const filterButtons=tabs.map(name=>{
- const button=document.createElement('button')
- button.onclick=()=>{category=name;show('Shop')}
- filters.append(button)
- return button
-})
-function refreshFilters(){
- filterButtons.forEach((button,i)=>{
-  const name=tabs[i]
-  button.textContent=name==='Saved'?'Saved ('+selected.size+')':name
-  button.ariaPressed=String(category===name)
- })
-}
-function show(panel){
- $('.bar').dataset.title=panel
- const shopping=panel==='Shop'
- filters.hidden=!shopping
- document.querySelectorAll('.bar [data-panel]').forEach(btn=>btn.ariaPressed=String(btn.dataset.panel===panel))
- content.replaceChildren()
- if(shopping){
-  refreshFilters()
-  for(const [type,title,color,hex,url] of pieces){
-   if(category==='Saved'?!selected.has(url):category!=='All'&&category!==type)continue
-   const row=document.createElement('div')
-   row.className='row'
-   row.innerHTML='<i class="swatch" style="background:'+hex+'"></i><a target="_blank" rel="noopener noreferrer" href="https://hooves.kr/product/'+url+'/category/1/display/2/"><span>'+title+'<small>'+color+'</small></span></a><button class="save" aria-label="'+title+' 저장"></button>'
-   const save=row.querySelector('button')
-   function sync(){
-    save.ariaPressed=String(selected.has(url))
-    save.textContent=selected.has(url)?'Saved':'Save'
-   }
-   sync()
-   save.onclick=()=>{
-    if(selected.has(url))selected.delete(url)
-    else selected.add(url)
-    try{sessionStorage.setItem('hooves.saved.v1',JSON.stringify([...selected]))}catch{/* Keep in memory. */}
-    sync()
-    refreshFilters()
-    if(category==='Saved'){show('Shop');filterButtons.at(-1).focus()}
-   }
-   content.append(row)
-  }
-  if(!content.childElementCount)content.innerHTML='<p class="empty">저장한 상품이 없습니다.</p>'
- }else{
-  cuts.forEach((cut,i)=>{
-   const button=document.createElement('button')
-   button.className='lookRow'
-   button.ariaCurrent=String(i===current)
-   const id=cut.look
-   button.innerHTML='<img alt="" src="/campaign/'+id+(id<4?'-480.webp':'-508.webp')+'"><span>'+cut.title+'</span>'
-   button.onclick=()=>{closePanel(true,false);go(i)}
-   content.append(button)
-  })
- }
- dialog.scrollTop=0
-}
-const primary=$('.primary')
-const triggers=[...primary.querySelectorAll('button')]
 const mobile=matchMedia('(max-width:760px)')
-const canHover=matchMedia('(any-hover:hover) and (any-pointer:fine)')
-let opener,leaveTimer,autoResume=false,source=''
-function activeState(panel){
- triggers.forEach(btn=>btn.setAttribute('aria-expanded',String(btn.dataset.panel===panel)))
-}
-function inMenu(node){
- return primary.contains(node)||dialog.contains(node)
-}
-function openPanel(btn,via){
+const nav=$('nav')
+let active=null,hovering=false,leaveTimer
+function dismiss(restore=false){
  clearTimeout(leaveTimer)
- const panel=btn.dataset.panel
- const opening=!dialog.open
- if(opening){
-  category='All'
-  autoResume=playing
-  stop()
- }
- opener=btn
- source=via
- activeState(panel)
- if(opening||dialog.dataset.panel!==panel){
-  dialog.dataset.panel=panel
-  dialog.setAttribute('aria-label',panel)
-  show(panel)
- }
- if(opening){
-  if(mobile.matches){
-   dialog.showModal()
-   dialog.querySelector('.bar [aria-pressed=true]').focus()
-  }else{
-   // A hover disclosure must not steal keyboard focus or make the page inert.
-   dialog.open=true
-  }
- }
- if(via==='keyboard'&&!mobile.matches){
-  dialog.querySelector('.filters:not([hidden]) button[aria-pressed=true], .lookRow')?.focus()
- }
+ if(!active)return
+ const trigger=active
+ active=null
+ nav.classList.remove('open')
+ trigger.ariaExpanded='false'
+ document.getElementById(trigger.getAttribute('aria-controls')).hidden=true
+ if(restore)trigger.focus({preventScroll:true})
 }
-function closePanel(restore=false,resume=true){
+function openMenu(trigger,hover=false){
  clearTimeout(leaveTimer)
- if(!dialog.open)return
- const modal=dialog.matches(':modal')
- if(modal)dialog.close()
- else dialog.open=false
- activeState('')
- source=''
- if(restore&&!modal)opener?.focus({preventScroll:true})
- if(resume&&autoResume)playback(true)
- autoResume=false
+ if(trigger!==active)dismiss()
+ active=trigger
+ hovering=hover
+ nav.classList.remove('moving')
+ nav.style.setProperty('--offset',Array.from(nav.querySelectorAll('.tab')).filter(el=>el.offsetWidth).indexOf(trigger)*100+'%')
+ nav.classList.add('open')
+ trigger.ariaExpanded='true'
+ const panel=document.getElementById(trigger.getAttribute('aria-controls'))
+ panel.hidden=false
+ if(panel.id==='archive')showLooks()
 }
-function leave(){
- if(source!=='hover')return
- clearTimeout(leaveTimer)
- leaveTimer=setTimeout(()=>{
-  if(source==='hover'&&!primary.matches(':hover')&&!dialog.matches(':hover'))closePanel()
- },180)
-}
-for(const area of [primary,dialog]){
- area.onpointerenter=()=>clearTimeout(leaveTimer)
- area.onpointerleave=leave
-}
-for(const btn of triggers){
- btn.onpointerenter=e=>{
-  if(e.pointerType!=='mouse'||mobile.matches||!canHover.matches)return
-  if(dialog.open&&opener===btn)return
-  if(source==='keyboard'&&dialog.contains(document.activeElement))return
-  openPanel(btn,'hover')
+for(const tab of nav.querySelectorAll('.tab')){
+ tab.onpointerenter=e=>{
+  if(e.pointerType!=='mouse'||mobile.matches)return
+  if(tab.dataset.panel)openMenu(tab,true)
+  else dismiss()
  }
- btn.onclick=e=>{
-  if(dialog.open&&btn===opener&&source==='click'&&e.detail)closePanel()
-  else openPanel(btn,e.detail?'click':'keyboard')
- }
- btn.onkeydown=e=>{
-  if(e.key==='ArrowDown'){
-   e.preventDefault()
-   openPanel(btn,'keyboard')
-  }
- }
-}
-dialog.querySelectorAll('.bar [data-panel]').forEach(btn=>btn.onclick=()=>{
- const panel=btn.dataset.panel
- dialog.dataset.panel=panel
- dialog.setAttribute('aria-label',panel)
- activeState(panel)
- show(panel)
-})
-$('#close').onclick=()=>closePanel(true)
-dialog.oncancel=e=>{e.preventDefault();closePanel(true)}
-document.addEventListener('pointerdown',e=>{
- if(!dialog.open||mobile.matches)return
- if(!inMenu(e.target))closePanel()
-},true)
-document.addEventListener('focusin',e=>{
- if(!dialog.open||mobile.matches)return
- if(!inMenu(e.target))closePanel()
- else if(dialog.contains(e.target)&&e.target.matches(':focus-visible'))source='keyboard'
-})
-document.addEventListener('keydown',e=>{
- if(e.key==='Escape'&&dialog.open){
+ if(!tab.dataset.panel)continue
+ tab.onclick=()=>active===tab?dismiss():openMenu(tab)
+ tab.onkeydown=e=>{
+  if(e.key!=='ArrowDown')return
   e.preventDefault()
-  closePanel(source!=='hover'||inMenu(document.activeElement))
+  openMenu(tab)
+  nav.querySelector('.panel:not([hidden]) a').focus()
  }
-})
-mobile.onchange=()=>closePanel()
+}
+nav.onpointerenter=()=>clearTimeout(leaveTimer)
+nav.onpointerleave=()=>{
+ if(hovering)leaveTimer=setTimeout(()=>{if(!nav.querySelector('.panel :focus'))dismiss()},160)
+}
+nav.onfocusout=e=>{if(e.relatedTarget&&!nav.contains(e.relatedTarget))dismiss()}
+nav.onfocusin=e=>{if(e.target.matches('.tab')&&e.target!==active&&!hovering)dismiss()}
+document.addEventListener('pointerdown',e=>{if(!nav.contains(e.target))dismiss()})
+mobile.onchange=()=>dismiss()
 
 const cuts=[
  {look:4,detail:0,title:'Oxblood Leather',alt:'버건디 가죽 재킷을 입은 모델'},
@@ -408,14 +213,21 @@ const cuts=[
  {look:3,detail:1,title:'After Rain',alt:'비가 그친 거리를 걷는 데님 착장 모델'}
 ]
 const reduced=matchMedia('(prefers-reduced-motion: reduce)')
-const rail=$('.steps'),toggle=$('#toggle'),timeline=$('.timeline')
-function placePlayback(){
- const target=mobile.matches?primary:$('.controls')
- target.append(toggle)
+const rail=$('.steps')
+let current=0,scrollFrame=0,waiting=0
+function showLooks(){
+ const archive=$('#archive')
+ if(!archive.querySelector('button'))cuts.forEach((cut,i)=>{
+  const b=document.createElement('button')
+  const img=new Image()
+  img.alt=''
+  img.src='/campaign/'+cut.look+(cut.look<4?'-480.webp':'-508.webp')
+  b.append(img,cut.title)
+  b.onclick=()=>{dismiss(true);go(i)}
+  archive.append(b)
+ })
+ archive.querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-current',String(i===current)))
 }
-placePlayback()
-mobile.addEventListener('change',placePlayback)
-let current=0,playing=false,scrollFrame=0,waiting=0
 // Switch only after decode. Never clear a pane while its replacement is pending.
 const ready=new WeakSet()
 async function decoded(img){
@@ -427,7 +239,6 @@ async function decoded(img){
 }
 const frames={look:[],detail:[]}
 for(const [i,cut] of cuts.entries()){
- timeline.append(document.createElement('i'))
  for(const side of ['look','detail']){
   const pane=$('.'+side)
   const img=pane.children[i]||new Image()
@@ -467,10 +278,11 @@ function load(i,priority='auto'){
 function present(index){
  const cut=cuts[index]
  current=index
- if(playing){clearTimeout(waiting);waiting=setTimeout(()=>load(wrap(current+1),'low'),1200)}
+ clearTimeout(waiting)
+ waiting=setTimeout(()=>load(wrap(index+1),'low'),1200)
+ if(active?.dataset.panel==='Archive')showLooks()
  $('#chapter').textContent='FW 26   /   '+cut.title
  $('#caption').textContent=cut.title
- Array.from(timeline.children).forEach((line,i)=>line.className=i===index?'now':i<index?'done':'')
  if(!reduced.matches)$('#caption').animate([{opacity:0,transform:'translateY(12px)'},{opacity:1,transform:'none'}],350)
 }
 // Repeat only the empty snap targets. All turns share the same decoded images.
@@ -515,19 +327,7 @@ function paint(){
 function queuePaint(){
  if(!scrollFrame)scrollFrame=requestAnimationFrame(paint)
 }
-function playback(on){
- playing=on&&!reduced.matches&&!document.hidden&&!dialog.open
- main.classList.toggle('playing',playing)
- toggle.hidden=reduced.matches
- toggle.style.display=reduced.matches?'none':'inline-flex'
- toggle.ariaLabel=playing?'일시정지':'자동 재생'
- toggle.innerHTML='<svg viewBox="0 0 24 24"><path d="'+(playing?'M5 3H10V21H5ZM14 3H19V21H14Z':'M5 2L22 12L5 22Z')+'"/></svg>'
- clearTimeout(waiting)
- if(playing)waiting=setTimeout(()=>load((current+1)%cuts.length,'low'),1500)
-}
-function stop(){playback(false)}
-function go(i,automatic=false){
- if(!automatic)stop()
+function go(i){
  const to=wrap(i)
  load(to)
  const slot=Math.round(rail.scrollTop/rail.clientHeight)
@@ -536,9 +336,6 @@ function go(i,automatic=false){
  if(Math.abs(delta)>1||reduced.matches)align(to)
  else rail.scrollTo({top:(slot+delta)*rail.clientHeight,behavior:'smooth'})
 }
-timeline.addEventListener('animationend',e=>{
- if(e.animationName==='progress'&&playing&&e.target===timeline.children[current])go(current+1,true)
-})
 // Recenter after snapping, never during a swipe. Older browsers lack scrollend.
 let settleTimer,dockTimer
 function settled(){
@@ -550,10 +347,10 @@ function settled(){
 }
 rail.addEventListener('scroll',()=>{
  queuePaint()
- if(mobile.matches&&!playing&&!reduced.matches){
-  primary.classList.add('moving')
+ if(mobile.matches&&!active&&!reduced.matches){
+  nav.classList.add('moving')
   clearTimeout(dockTimer)
-  dockTimer=setTimeout(()=>primary.classList.remove('moving'),340)
+  dockTimer=setTimeout(()=>nav.classList.remove('moving'),340)
  }
  if(!('onscrollend' in rail)){
   clearTimeout(settleTimer)
@@ -561,22 +358,17 @@ rail.addEventListener('scroll',()=>{
  }
 },{passive:true})
 rail.addEventListener('scrollend',settled)
-for(const event of ['pointerdown','wheel','touchstart']){
- rail.addEventListener(event,()=>{if(playing)stop()},{passive:true})
-}
-toggle.onclick=()=>playback(!playing)
 document.addEventListener('keydown',e=>{
- if(dialog.open||e.defaultPrevented||e.altKey||e.ctrlKey||e.metaKey)return
- if(e.key===' '&&!e.target.closest('button,a')&&!reduced.matches){
-  e.preventDefault()
-  playback(!playing)
+ if(e.defaultPrevented||e.altKey||e.ctrlKey||e.metaKey)return
+ if(active){
+  if(e.key==='Escape'){e.preventDefault();dismiss(true)}
+  return
  }
  const destination={ArrowRight:current+1,ArrowDown:current+1,PageDown:current+1,
   ArrowLeft:current-1,ArrowUp:current-1,PageUp:current-1,Home:0,End:cuts.length-1}[e.key]
  if(typeof destination==='number'){e.preventDefault();go(destination)}
 })
-document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()})
-reduced.onchange=()=>{stop();queuePaint()}
+reduced.onchange=queuePaint
 window.onresize=()=>{
  align(current)
  queuePaint()
@@ -585,5 +377,5 @@ align(0)
 load(0,'high')
 present(0)
 queuePaint()
-playback(!reduced.matches)
+
 </script></html>

@@ -116,6 +116,51 @@ header{top:env(safe-area-inset-top);pointer-events:none}
  #toggle{margin:0}
  .lookRow{gap:12px}
 }
+.primary button[aria-expanded=true]:after,.primary button:focus-visible:after{transform:scaleX(1)}
+.primary button[aria-expanded=true]{text-shadow:0 0 14px #fff5}
+dialog{overscroll-behavior:contain;scroll-padding-top:138px;pointer-events:auto}
+dialog :focus-visible{outline:2px solid #773d2b;outline-offset:-2px}
+.bar{justify-content:flex-start}
+.bar button:not([aria-pressed=true]),.filters button:not([aria-pressed=true]){color:#69655d}
+.filters button{font-variant-numeric:tabular-nums;min-width:44px}
+.row,.lookRow{transition:background-color .16s ease}
+.lookRow img{background:#dfdbd3}
+.lookRow[aria-current=true] small,.save[aria-pressed=true]{color:#813e2e}
+.lookRow small{font-variant-numeric:tabular-nums}
+.row a{min-width:0;overflow-wrap:anywhere}
+.swatch{flex:none}
+@media(hover:hover){
+ .lookRow:hover,.row:hover{background:#ebe8e0}
+ .filters button:hover,.bar button:hover,.save:hover{color:#813e2e}
+}
+@media(min-width:761px){
+ header{height:clamp(68px,9vh,88px);padding-block:0;z-index:4}
+ .primary{position:relative;height:100%;pointer-events:auto;align-items:center;gap:clamp(16px,2vw,34px)}
+ .primary button{height:46px;padding-inline:6px}
+ /* Bridge the diagonal path below the labels without covering either trigger. */
+ .primary:has([aria-expanded=true]):before{content:'';position:absolute;right:0;bottom:-1px;width:clamp(420px,35vw,556px);height:calc(50% - 15px);z-index:1}
+
+ .primary button:after{bottom:7px;left:6px;right:6px}
+ dialog{position:absolute;inset:100% var(--pad) auto auto;width:clamp(420px,35vw,556px);height:auto;max-height:calc(100dvh - 110px - env(safe-area-inset-top));padding:0 26px 12px;margin:0;box-shadow:0 18px 50px #0003;scrollbar-width:thin;scroll-padding-top:114px}
+ dialog[open]{animation:none}
+ .bar{height:56px}
+ .bar [data-panel]{display:none}
+ .bar:before{content:attr(data-title);font:30px/1 'Times New Roman',serif;letter-spacing:-.05em}
+ #close{font-size:13px}
+ .filters{padding:3px 0}
+ .lookRow{padding:9px 0;font-size:27px}
+ .lookRow img{width:64px;height:80px}
+ .row{padding:8px 0}
+ .row,.lookRow{padding-inline:6px}
+ @media(prefers-reduced-motion:no-preference){
+  dialog[open] section{animation:reveal .16s ease-out}
+  @keyframes reveal{from{opacity:.65;transform:translateY(-3px)}}
+ }
+}
+@media(max-width:359px){
+ dialog{padding-inline:14px}
+ .filters{gap:2px}
+}
 </style>
 <main aria-label="After Rain 패션 캠페인">
 <div class="stage">
@@ -125,21 +170,23 @@ header{top:env(safe-area-inset-top);pointer-events:none}
 <div class="steps" aria-hidden="true" tabindex="-1"></div>
 <header><div class="logo">Hooves</div>
 <nav class="primary" aria-label="주요 메뉴">
-<button data-panel="Looks" aria-haspopup="dialog">Looks</button>
-<button data-panel="Shop" aria-haspopup="dialog">Shop</button>
-</nav></header>
+<button data-panel="Looks" aria-haspopup="dialog" aria-expanded="false" aria-controls="browse">Looks</button>
+<button data-panel="Shop" aria-haspopup="dialog" aria-expanded="false" aria-controls="browse">Shop</button>
+</nav>
+<dialog id="browse" aria-label="Hooves">
+<div class="panelHead"><div class="bar">
+<button data-panel="Looks">Looks</button><button data-panel="Shop">Shop</button>
+<button id="close" aria-label="닫기">Close</button></div>
+<nav class="filters" aria-label="상품 분류"></nav></div>
+<section></section></dialog>
+</header>
 <footer><div><small id="chapter">FW 26 / Leather</small><h1>After <i>Rain</i></h1></div>
 <div class="controls"><span id="caption">Oxblood Leather</span>
 <nav class="transport" aria-label="화보 재생"><button id="toggle" aria-label="일시정지"></button></nav>
 </div></footer>
 <div class="timeline" aria-hidden="true"></div>
 </main>
-<dialog aria-label="Hooves">
-<div class="panelHead"><div class="bar">
-<button data-panel="Looks">Looks</button><button data-panel="Shop">Shop</button>
-<button id="close" aria-label="닫기">Close</button></div>
-<nav class="filters" aria-label="상품 분류"></nav></div>
-<section></section></dialog>
+
 <script>
 const $=s=>document.querySelector(s)
 const dialog=$('dialog'), content=$('section'), main=$('main')
@@ -173,6 +220,7 @@ function refreshFilters(){
  })
 }
 function show(panel){
+ $('.bar').dataset.title=panel
  const shopping=panel==='Shop'
  filters.hidden=!shopping
  document.querySelectorAll('.bar [data-panel]').forEach(btn=>btn.ariaPressed=String(btn.dataset.panel===panel))
@@ -208,19 +256,119 @@ function show(panel){
    button.ariaCurrent=String(i===current)
    const id=cut.look
    button.innerHTML='<img alt="" src="/campaign/'+id+(id<4?'-480.webp':'-508.webp')+'"><span>'+cut.title+'</span><small>0'+(i+1)+'</small>'
-   button.onclick=()=>{dialog.close();go(i)}
+   button.onclick=()=>{closePanel(true,false);go(i)}
    content.append(button)
   })
  }
- if(!dialog.open){stop();dialog.showModal();dialog.querySelector('[aria-pressed=true]').focus()}
  dialog.scrollTop=0
 }
-document.querySelectorAll('[data-panel]').forEach(btn=>btn.onclick=()=>{
- if(!dialog.open)category='All'
- show(btn.dataset.panel)
+const primary=$('.primary')
+const triggers=[...primary.querySelectorAll('button')]
+const mobile=matchMedia('(max-width:760px)')
+const canHover=matchMedia('(any-hover:hover) and (any-pointer:fine)')
+let opener,leaveTimer,autoResume=false,source=''
+function activeState(panel){
+ triggers.forEach(btn=>btn.setAttribute('aria-expanded',String(btn.dataset.panel===panel)))
+}
+function inMenu(node){
+ return primary.contains(node)||dialog.contains(node)
+}
+function openPanel(btn,via){
+ clearTimeout(leaveTimer)
+ const panel=btn.dataset.panel
+ const opening=!dialog.open
+ if(opening){
+  category='All'
+  autoResume=playing
+  stop()
+ }
+ opener=btn
+ source=via
+ activeState(panel)
+ if(opening||dialog.dataset.panel!==panel){
+  dialog.dataset.panel=panel
+  dialog.setAttribute('aria-label',panel)
+  show(panel)
+ }
+ if(opening){
+  if(mobile.matches){
+   dialog.showModal()
+   dialog.querySelector('.bar [aria-pressed=true]').focus()
+  }else{
+   // A hover disclosure must not steal keyboard focus or make the page inert.
+   dialog.open=true
+  }
+ }
+ if(via==='keyboard'&&!mobile.matches){
+  dialog.querySelector('.filters:not([hidden]) button[aria-pressed=true], .lookRow')?.focus()
+ }
+}
+function closePanel(restore=false,resume=true){
+ clearTimeout(leaveTimer)
+ if(!dialog.open)return
+ const modal=dialog.matches(':modal')
+ if(modal)dialog.close()
+ else dialog.open=false
+ activeState('')
+ source=''
+ if(restore&&!modal)opener?.focus({preventScroll:true})
+ if(resume&&autoResume)playback(true)
+ autoResume=false
+}
+function leave(){
+ if(source!=='hover')return
+ clearTimeout(leaveTimer)
+ leaveTimer=setTimeout(()=>{
+  if(source==='hover'&&!primary.matches(':hover')&&!dialog.matches(':hover'))closePanel()
+ },180)
+}
+for(const area of [primary,dialog]){
+ area.onpointerenter=()=>clearTimeout(leaveTimer)
+ area.onpointerleave=leave
+}
+for(const btn of triggers){
+ btn.onpointerenter=e=>{
+  if(e.pointerType!=='mouse'||mobile.matches||!canHover.matches)return
+  if(dialog.open&&opener===btn)return
+  if(source==='keyboard'&&dialog.contains(document.activeElement))return
+  openPanel(btn,'hover')
+ }
+ btn.onclick=e=>{
+  if(dialog.open&&btn===opener&&source==='click'&&e.detail)closePanel()
+  else openPanel(btn,e.detail?'click':'keyboard')
+ }
+ btn.onkeydown=e=>{
+  if(e.key==='ArrowDown'){
+   e.preventDefault()
+   openPanel(btn,'keyboard')
+  }
+ }
+}
+dialog.querySelectorAll('.bar [data-panel]').forEach(btn=>btn.onclick=()=>{
+ const panel=btn.dataset.panel
+ dialog.dataset.panel=panel
+ dialog.setAttribute('aria-label',panel)
+ activeState(panel)
+ show(panel)
 })
-$('#close').onclick=()=>dialog.close()
-dialog.onclick=e=>{if(e.clientX<dialog.getBoundingClientRect().left)dialog.close()}
+$('#close').onclick=()=>closePanel(true)
+dialog.oncancel=e=>{e.preventDefault();closePanel(true)}
+document.addEventListener('pointerdown',e=>{
+ if(!dialog.open||mobile.matches)return
+ if(!inMenu(e.target))closePanel()
+},true)
+document.addEventListener('focusin',e=>{
+ if(!dialog.open||mobile.matches)return
+ if(!inMenu(e.target))closePanel()
+ else if(dialog.contains(e.target)&&e.target.matches(':focus-visible'))source='keyboard'
+})
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape'&&dialog.open){
+  e.preventDefault()
+  closePanel(source!=='hover'||inMenu(document.activeElement))
+ }
+})
+mobile.onchange=()=>closePanel()
 
 const cuts=[
  {look:4,detail:0,title:'Oxblood Leather',alt:'버건디 가죽 재킷을 입은 모델'},
@@ -230,7 +378,6 @@ const cuts=[
  {look:3,detail:1,title:'After Rain',alt:'비가 그친 거리를 걷는 데님 착장 모델'}
 ]
 const reduced=matchMedia('(prefers-reduced-motion: reduce)')
-const mobile=matchMedia('(max-width:760px)')
 const rail=$('.steps'),toggle=$('#toggle'),timeline=$('.timeline')
 let current=0,playing=false,scrollFrame=0,waiting=0
 // Switch only after decode. Never clear a pane while its replacement is pending.
@@ -359,7 +506,7 @@ for(const event of ['pointerdown','wheel','touchstart']){
 }
 toggle.onclick=()=>playback(!playing)
 document.addEventListener('keydown',e=>{
- if(dialog.open||e.altKey||e.ctrlKey||e.metaKey)return
+ if(dialog.open||e.defaultPrevented||e.altKey||e.ctrlKey||e.metaKey)return
  if(e.key===' '&&!e.target.closest('button,a')&&!reduced.matches){
   e.preventDefault()
   playback(!playing)

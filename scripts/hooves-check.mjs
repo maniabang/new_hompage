@@ -14,11 +14,12 @@ const demo = await check(4341, "/?hooves=false", 200);
 assert.match(demo.headers.get("cache-control"), /no-store/);
 assert.match(demo.headers.get("x-robots-tag"), /noindex/);
 const html = await demo.text();
-assert.match(html, /data-panel="Shop"/);
-for (const label of ["Archive", "Brand", "Account"]) assert.ok(html.includes('data-panel="' + label + '"'));
+assert.deepEqual([...html.matchAll(/<button class="tab" data-panel="([^"]+)"/g)].map(m => m[1]),
+  ["Shop", "Archive", "Brand", "Account", "Bag"]);
+assert.doesNotMatch(html, /<a [^>]*class="tab"|product\/search|>Search</i);
 assert.doesNotMatch(html, /id="(?:close|toggle)"|<form|<input|playback\(/);
 const links = [...html.matchAll(/<a [^>]*href="([^"]+)"/g)].map(match => match[1]);
-assert.equal(new Set(links).size, 16);
+assert.equal(new Set(links).size, 15);
 for (const link of links) assert.equal(new URL(link).origin, "https://hooves.kr");
 assert.doesNotMatch(html, /class="notice"|id="hint"|[→←↗]/);
 assert.doesNotMatch(html, /process\.env|SESSION_SECRET|DATABASE_URL|SUPABASE_SERVICE_ROLE_KEY/);

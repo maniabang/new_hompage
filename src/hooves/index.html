@@ -103,7 +103,7 @@ nav{display:flex;align-items:center;pointer-events:auto;position:relative;gap:cl
  .tab:after{display:none}
  nav:after{content:'';position:absolute;inset:0;z-index:-1;border-radius:inherit;pointer-events:none}
  nav:before{
-  content:'';position:absolute;left:6px;top:6px;width:calc((100% - 12px)/6);height:56px;
+  content:'';position:absolute;left:6px;top:6px;width:calc((100% - 12px)/var(--tabs));height:56px;
   border-radius:28px;opacity:0;pointer-events:none;
   background:linear-gradient(150deg,#ffffff52,#ffffff13 45%,#ffffff30);
   box-shadow:inset 1px 1px 2px #fffb,inset -1px -1px 2px #fff6,0 3px 10px #0002;
@@ -122,7 +122,6 @@ nav{display:flex;align-items:center;pointer-events:auto;position:relative;gap:cl
   100%{clip-path:ellipse(150% 155% at var(--light) 100%);transform:scale(1)}
  }
  @media(prefers-reduced-motion:reduce){.panel{animation:none}.tab svg{transform:none!important}}
- .desktopOnly{display:none}
  .panel{transform-origin:var(--light) 100%;animation:wave .38s cubic-bezier(.2,.75,.22,1);top:auto;bottom:calc(100% + 8px);border-radius:24px;padding:10px;max-height:calc(100dvh - 110px - var(--safe) - env(safe-area-inset-top))}
  .panel :is(a,button){padding-inline:12px}
  #archive button{grid-column:1/-1}
@@ -165,17 +164,17 @@ nav{display:flex;align-items:center;pointer-events:auto;position:relative;gap:cl
  <a href="https://hooves.kr/page/stockist.html">Stockist</a>
  <a href="https://hooves.kr/page/contact.html">Contact</a>
 </div>
-<a class="tab" href="https://hooves.kr/product/search.html">
- <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>Search</a>
-<a class="tab desktopOnly" href="https://hooves.kr/member/login.html">Account</a>
-<button class="tab mobileOnly" data-panel="Account" aria-expanded="false" aria-controls="account">
+<button class="tab" data-panel="Account" aria-expanded="false" aria-controls="account">
  <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="7" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Account</button>
 <div class="panel" id="account" hidden>
- <a href="https://hooves.kr/member/login.html">Account</a>
- <a href="https://hooves.kr/myshop/index.html">My</a>
+ <a href="https://hooves.kr/member/login.html">Sign In</a>
+ <a href="https://hooves.kr/myshop/index.html">My Page</a>
 </div>
-<a class="tab" href="https://hooves.kr/order/basket.html">
- <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 8h16l1 13H3zM8 10V6a4 4 0 0 1 8 0v4"/></svg>Bag</a>
+<button class="tab" data-panel="Bag" aria-expanded="false" aria-controls="bag">
+ <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 8h16l1 13H3zM8 10V6a4 4 0 0 1 8 0v4"/></svg>Bag</button>
+<div class="panel" id="bag" hidden>
+ <a href="https://hooves.kr/order/basket.html">View Bag</a>
+</div>
 </nav>
 </header>
 <footer><div><small id="chapter">FW 26 / Leather</small><h1>After <i>Rain</i></h1></div>
@@ -203,16 +202,17 @@ function openMenu(trigger,hover=false){
  active=trigger
  hovering=hover
  nav.classList.remove('moving')
- const index=visibleTabs().indexOf(trigger)
+ const index=tabs.indexOf(trigger)
  nav.style.setProperty('--offset',index*100+'%')
- nav.style.setProperty('--light',(index+.5)*100/6+'%')
+ nav.style.setProperty('--light',(index+.5)*100/tabs.length+'%')
  nav.classList.add('open')
  trigger.ariaExpanded='true'
  const panel=document.getElementById(trigger.getAttribute('aria-controls'))
  panel.hidden=false
  if(panel.id==='archive')showLooks()
 }
-const visibleTabs=()=>[...nav.querySelectorAll('.tab')].filter(tab=>tab.offsetWidth)
+const tabs=[...nav.querySelectorAll(".tab")]
+nav.style.setProperty("--tabs",tabs.length)
 // Keep native taps on links. A horizontal gesture previews destinations without leaving the campaign.
 let gesture,blockClick=false
 nav.addEventListener('pointerdown',e=>{
@@ -233,19 +233,14 @@ window.addEventListener('pointermove',e=>{
   nav.setPointerCapture(g.id)
   nav.classList.remove('moving')
   nav.classList.add('dragging')
-  g.tabs=visibleTabs()
  }
  const bounds=nav.getBoundingClientRect()
- const pos=Math.max(0,Math.min(g.tabs.length-1,(e.clientX-bounds.left-6)*g.tabs.length/(bounds.width-12)-.5))
+ const pos=Math.max(0,Math.min(tabs.length-1,(e.clientX-bounds.left-6)*tabs.length/(bounds.width-12)-.5))
  nav.style.setProperty('--finger',pos*100+'%')
- const target=g.tabs[Math.round(pos)]
+ const target=tabs[Math.round(pos)]
  if(target===g.target)return
  g.target=target
- if(target.dataset.panel)openMenu(target)
- else{
-  dismiss()
-  nav.style.setProperty('--light',(Math.round(pos)+.5)*100/g.tabs.length+'%')
- }
+ openMenu(target)
 })
 function finishGesture(e){
  // Touch starts with implicit capture on the icon. Ignore its hand-off to the bar.
@@ -268,14 +263,12 @@ nav.addEventListener('click',e=>{
   blockClick=false
  }
 },true)
-for(const tab of nav.querySelectorAll('.tab')){
+for(const tab of tabs){
  tab.onpointerenter=e=>{
   if(e.pointerType!=='mouse'||mobile.matches)return
-  if(tab.dataset.panel)openMenu(tab,true)
-  else dismiss()
+  if(active!==tab)openMenu(tab,true)
  }
- if(!tab.dataset.panel)continue
- tab.onclick=()=>active===tab?dismiss():openMenu(tab)
+ tab.onclick=()=>active===tab&&!hovering?dismiss():openMenu(tab)
  tab.onkeydown=e=>{
   if(e.key!=='ArrowDown')return
   e.preventDefault()

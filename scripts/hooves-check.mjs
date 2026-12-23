@@ -14,7 +14,9 @@ const demo = await check(4341, "/?hooves=false", 200);
 assert.match(demo.headers.get("cache-control"), /no-store/);
 assert.match(demo.headers.get("x-robots-tag"), /noindex/);
 const html = await demo.text();
-assert.match(html, /AI 생성 시안 · 실제 상품 사진이 아닙니다/);
+assert.match(html, /data-panel="Shop"/);
+assert.match(html, /data-panel="Looks"/);
+assert.doesNotMatch(html, /class="notice"|id="hint"|[→←↗]/);
 assert.doesNotMatch(html, /process\.env|SESSION_SECRET|DATABASE_URL|SUPABASE_SERVICE_ROLE_KEY/);
 for (const port of [4341, 4342, 4343]) {
   const expected = port === 4341 ? 200 : 404;

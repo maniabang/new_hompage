@@ -30,19 +30,18 @@ dialog[open]{animation:enter .32s ease-out}
 body{--safe:env(safe-area-inset-bottom,0px);background:#100e0d}
 main,.stage,.frame,.steps{position:absolute;inset:0}
 main{position:fixed;height:100dvh;isolation:isolate;overflow:hidden}
-.stage{display:grid;grid-template-columns:58% 42%;background:black;pointer-events:none}
-.pane{position:relative;overflow:hidden}
+.stage{isolation:isolate;display:grid;grid-template-columns:58% 42%;background:black;pointer-events:none}
+.pane{isolation:isolate;position:relative;overflow:hidden}
 .frame{display:block;width:100%;height:100%;object-fit:cover;object-position:center 24%;visibility:hidden}
 .look .frame{object-position:center 9%}
 .frame.product{background:black;object-fit:contain;object-position:center}
 .detail .texture{object-position:center 93%;transform:scale(1.22);transform-origin:50% 90%}
-.stage:after{content:"";position:absolute;inset:0;background:linear-gradient(#0008,transparent 22%,transparent 48%,#000b)}
+.stage:after{z-index:2;content:"";position:absolute;inset:0;background:linear-gradient(#0008,transparent 22%,transparent 48%,#000b)}
 .steps{overflow-y:auto;scroll-snap-type:y mandatory;overscroll-behavior:contain;scrollbar-width:none;touch-action:pan-y pinch-zoom}
 .steps div{height:100%;scroll-snap-align:start;scroll-snap-stop:always}
 button,a{min-width:46px;justify-content:center;pointer-events:auto}
 button:focus-visible,a:focus-visible{outline:3px solid #ed9967;outline-offset:2px}
 header{top:env(safe-area-inset-top);pointer-events:none}
-.controls{display:flex;flex-direction:column;align-items:flex-end;gap:13px}
 #caption{font:italic 32px/1.1 'Times New Roman',serif;letter-spacing:-.035em}
 .timeline{display:flex;gap:5px;position:absolute;top:env(safe-area-inset-top);left:0;right:0;pointer-events:none;z-index:3}
 .timeline i{flex:1;background:#fff4;height:3px}
@@ -65,14 +64,12 @@ header{top:env(safe-area-inset-top);pointer-events:none}
  header{height:auto;padding:10px max(14px,env(safe-area-inset-left));font-size:13px}
  footer{bottom:calc(var(--safe) + 16px);display:block;padding:0 max(18px,env(safe-area-inset-left))}
  h1{font-size:clamp(52px,15vw,88px);margin:8px 0 10px}
- .controls{margin-top:18px;align-items:center}
  #caption{display:none}
  dialog{padding:env(safe-area-inset-top) var(--pad) calc(30px + var(--safe))}
 }
 @media(max-height:550px){
  h1{font-size:42px;margin:4px 0}
  header{padding-block:4px;height:auto}
- .controls{margin-top:8px}
 }
 @media(prefers-reduced-motion:reduce){
  *,:before,:after{animation:none!important;transition:none!important}
@@ -87,11 +84,13 @@ header{top:env(safe-area-inset-top);pointer-events:none}
 .primary button,.bar button,.filters button{position:relative}
 .primary button:after,.bar button:after,.filters button:after{content:'';position:absolute;bottom:7px;left:0;right:0;height:1px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .2s}
 .primary button:hover:after,.bar button[aria-pressed=true]:after,.filters button[aria-pressed=true]:after{transform:scaleX(1)}
-.transport{display:flex;align-items:center;font:13px/1 Arial;font-variant-numeric:tabular-nums;text-shadow:0 1px 6px #000}
-.transport button{min-width:44px;position:relative;text-shadow:inherit}
-.transport [aria-current=true]:after{content:'';position:absolute;bottom:6px;background:white;height:2px;width:19px}
-.transport button:hover{background:#ffffff1a}
-#toggle{margin-left:10px;border-left:1px solid #fff6}
+.controls{display:flex;align-items:center;gap:20px}
+#toggle{width:46px;height:46px;border:1px solid #ffffff70;border-radius:50%;background:#100e0d40;backdrop-filter:blur(10px)}
+#toggle:hover{background:#ffffff28}
+@media(max-width:760px){
+ .controls{position:absolute;right:max(18px,env(safe-area-inset-right));bottom:10px}
+ footer>div:first-child{padding-right:52px}
+}
 #toggle svg{fill:currentColor;stroke:none;width:15px}
 .bar{gap:22px;height:84px;font-size:19px}
 #close{margin-left:auto;font-size:14px}
@@ -111,9 +110,6 @@ header{top:env(safe-area-inset-top);pointer-events:none}
  .primary{font-size:14px}
  .bar{height:66px}
  .filters{font-size:clamp(12px,3.6vw,14px)}
- .controls{margin-top:10px}
- .transport{width:min(100%,356px);justify-content:space-between;background:#100f0e80;backdrop-filter:blur(16px);border:1px solid #fff4;border-radius:36px;padding:3px 6px}
- #toggle{margin:0}
  .lookRow{gap:12px}
 }
 .primary button[aria-expanded=true]:after,.primary button:focus-visible:after{transform:scaleX(1)}
@@ -182,7 +178,7 @@ dialog :focus-visible{outline:2px solid #773d2b;outline-offset:-2px}
 </header>
 <footer><div><small id="chapter">FW 26 / Leather</small><h1>After <i>Rain</i></h1></div>
 <div class="controls"><span id="caption">Oxblood Leather</span>
-<nav class="transport" aria-label="화보 재생"><button id="toggle" aria-label="일시정지"></button></nav>
+<button id="toggle" aria-label="일시정지"></button>
 </div></footer>
 <div class="timeline" aria-hidden="true"></div>
 </main>
@@ -391,12 +387,6 @@ async function decoded(img){
 }
 const frames={look:[],detail:[]}
 for(const [i,cut] of cuts.entries()){
- const jump=document.createElement('button')
- jump.textContent='0'+(i+1)
- jump.ariaLabel=jump.textContent+' '+cut.title
- jump.onclick=()=>go(i)
- toggle.before(jump)
- rail.append(document.createElement('div'))
  timeline.append(document.createElement('i'))
  for(const side of ['look','detail']){
   const pane=$('.'+side)
@@ -437,37 +427,46 @@ function load(i,priority='auto'){
 function present(index){
  const cut=cuts[index]
  current=index
+ if(playing){clearTimeout(waiting);waiting=setTimeout(()=>load(wrap(current+1),'low'),1200)}
  $('#chapter').textContent='FW 26   /   '+cut.title
  $('#caption').textContent=cut.title
- document.querySelectorAll('.transport button:not(#toggle)').forEach((button,i)=>button.ariaCurrent=String(i===index))
  Array.from(timeline.children).forEach((line,i)=>line.className=i===index?'now':i<index?'done':'')
  if(!reduced.matches)$('#caption').animate([{opacity:0,transform:'translateY(12px)'},{opacity:1,transform:'none'}],350)
 }
+// Repeat only the empty snap targets. All turns share the same decoded images.
+const count=cuts.length
+const wrap=i=>((i%count)+count)%count
+for(let i=0;i<count*3;i++)rail.append(document.createElement('div'))
+function align(index){
+ rail.scrollTo({top:(count+index)*rail.clientHeight,behavior:'instant'})
+}
 function paint(){
  scrollFrame=0
- const progress=Math.max(0,Math.min(cuts.length-1,rail.scrollTop/rail.clientHeight))
- const index=Math.round(progress)
- const base=reduced.matches?index:Math.floor(progress)
- const amount=reduced.matches?0:progress-base
+ const position=Math.max(0,Math.min(count*3-1,rail.scrollTop/rail.clientHeight))
+ const index=wrap(Math.round(position))
+ const base=reduced.matches?index:wrap(Math.floor(position))
+ const next=wrap(base+1)
+ const amount=reduced.matches?0:position-Math.floor(position)
  load(base)
- if(amount)load(base+1)
+ if(amount)load(next)
  if(current!==index)present(index)
  for(const side of ['look','detail']){
   if(side==='detail'&&mobile.matches)continue
   const group=frames[side]
   // Rapid scrolling can skip the first frame before it has decoded.
   const primary=ready.has(group[base])?base:
-   amount&&ready.has(group[base+1])?base+1:
+   amount&&ready.has(group[next])?next:
    group.findIndex(img=>ready.has(img)&&img.style.visibility==='visible')
   const shown=primary<0?group.findIndex(img=>ready.has(img)):primary
   if(shown<0)continue
   group.forEach((img,i)=>{
-   const reveal=shown===base&&i===base+1&&amount>0&&ready.has(img)
+   const reveal=shown===base&&i===next&&amount>0&&ready.has(img)
    const visible=i===shown||reveal
    img.style.visibility=visible?'visible':'hidden'
    img.classList.toggle('focus',i===index)
    img.setAttribute('aria-hidden',String(i!==(ready.has(group[index])?index:shown)))
    if(!visible)return
+   img.style.zIndex=reveal?'1':'0'
    const edge=(100-amount*100).toFixed(2)+'%'
    img.style.clipPath=reveal?(side==='look'?'inset(0 0 '+edge+' 0)':'inset(0 '+edge+' 0 0)'):'none'
   })
@@ -489,18 +488,34 @@ function playback(on){
 function stop(){playback(false)}
 function go(i,automatic=false){
  if(!automatic)stop()
- const to=(i+cuts.length)%cuts.length
+ const to=wrap(i)
  load(to)
- const jump=Math.abs(to-current)>1
- rail.scrollTo({top:to*rail.clientHeight,behavior:jump||reduced.matches?'instant':'smooth'})
+ const slot=Math.round(rail.scrollTop/rail.clientHeight)
+ let delta=to-wrap(slot)
+ if(Math.abs(delta)===count-1)delta=-Math.sign(delta)
+ if(Math.abs(delta)>1||reduced.matches)align(to)
+ else rail.scrollTo({top:(slot+delta)*rail.clientHeight,behavior:'smooth'})
 }
 timeline.addEventListener('animationend',e=>{
  if(e.animationName==='progress'&&playing&&e.target===timeline.children[current])go(current+1,true)
 })
-rail.addEventListener('scroll',queuePaint,{passive:true})
-rail.addEventListener('scrollend',()=>{
- if(playing)load((current+1)%cuts.length,'low')
-})
+// Recenter after snapping, never during a swipe. Older browsers lack scrollend.
+let settleTimer
+function settled(){
+ clearTimeout(settleTimer)
+ const position=rail.scrollTop/rail.clientHeight
+ const slot=Math.round(position)
+ if(Math.abs(position-slot)>.002)return
+ if(slot<count||slot>=2*count)align(wrap(slot))
+}
+rail.addEventListener('scroll',()=>{
+ queuePaint()
+ if(!('onscrollend' in rail)){
+  clearTimeout(settleTimer)
+  settleTimer=setTimeout(settled,160)
+ }
+},{passive:true})
+rail.addEventListener('scrollend',settled)
 for(const event of ['pointerdown','wheel','touchstart']){
  rail.addEventListener(event,()=>{if(playing)stop()},{passive:true})
 }
@@ -518,9 +533,10 @@ document.addEventListener('keydown',e=>{
 document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()})
 reduced.onchange=()=>{stop();queuePaint()}
 window.onresize=()=>{
- rail.scrollTo({top:current*rail.clientHeight,behavior:'instant'})
+ align(current)
  queuePaint()
 }
+align(0)
 load(0,'high')
 present(0)
 queuePaint()

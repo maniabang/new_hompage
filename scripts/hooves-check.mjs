@@ -1,4 +1,4 @@
-// Start the same production build on loopback ports 4341–4343 as documented.
+// Start the same production build on loopback ports 4341 and 4342 as documented.
 import assert from "node:assert/strict";
 
 async function check(port, path, status) {
@@ -23,7 +23,7 @@ assert.equal(new Set(links).size, 15);
 for (const link of links) assert.equal(new URL(link).origin, "https://hooves.kr");
 assert.doesNotMatch(html, /class="notice"|id="hint"|[→←↗]/);
 assert.doesNotMatch(html, /process\.env|SESSION_SECRET|DATABASE_URL|SUPABASE_SERVICE_ROLE_KEY/);
-for (const port of [4341, 4342, 4343]) {
+for (const port of [4341, 4342]) {
   const expected = port === 4341 ? 200 : 404;
   await check(port, "/campaign", expected);
   await check(port, "/campaign/index.html", 404);
@@ -37,13 +37,14 @@ for (const port of [4341, 4342, 4343]) {
       }
     }
   }
-  for (const path of ["/api/workspace", "/api/assets", "/api/export", "/api/source"]) {
-    await check(port, path, port === 4343 ? 401 : 404);
+  for (const path of ["/cutdesk", "/api/workspace", "/api/assets", "/api/export", "/api/session", "/brand/thetent-icon.png"]) {
+    await check(port, path, 404);
   }
-  await check(port, "/cutdesk", port === 4343 ? 200 : 404);
-  await check(port, "/brand/thetent-icon.png", port === 4343 ? 200 : 404);
-  await check(port, "/opengraph-image", port === 4342 ? 200 : 404);
+  for (const path of ["/icon", "/apple-icon", "/opengraph-image", "/twitter-image", "/favicon.svg"]) {
+    await check(port, path, port === 4342 ? 200 : 404);
+  }
 }
-assert.match(await (await check(4342, "/?hooves=true", 200)).text(), /<title>이광훈/);
-assert.match(await (await check(4343, "/?hooves=true", 200)).text(), /<title>컷 작업실/);
-console.log("PASS: three modes, query isolation, campaign files, workspace protection");
+const home = await (await check(4342, "/?hooves=true", 200)).text();
+assert.match(home, /<title>이광훈/);
+for (const id of ["work", "skills", "projects", "contact"]) assert.ok(home.includes('id="' + id + '"'), id);
+console.log("PASS: two modes, query isolation, campaign files, removed workspace");

@@ -1,5 +1,4 @@
-// Server-only display selection. The demo flag does not grant workspace access.
-export function siteMode(): "portfolio" | "cutdesk" | "hooves" {
-  if (process.env.hooves === "true") return "hooves";
-  return process.env.SITE_MODE === "cutdesk" ? "cutdesk" : "portfolio";
+// Server-only display selection. Unset or any other value shows the portfolio.
+export function siteMode(): "portfolio" | "hooves" {
+  return process.env.hooves === "true" ? "hooves" : "portfolio";
 }

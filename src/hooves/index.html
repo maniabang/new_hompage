@@ -438,6 +438,20 @@ rail.addEventListener('scroll',()=>{
  }
 },{passive:true})
 rail.addEventListener('scrollend',settled)
+// A mouse wheel moves too little to pass the snap point, so one roll turns one look.
+// Trackpads report wheelDeltaY as exactly -3 * deltaY and keep native scrolling.
+let wheelLock=0,wheelLast=0
+rail.addEventListener('wheel',e=>{
+ const now=performance.now()
+ const rolling=now<wheelLock||(wheelLock&&now-wheelLast<100)
+ if(e.ctrlKey||Math.abs(e.deltaY)<=Math.abs(e.deltaX))return
+ if(!rolling&&(!e.wheelDeltaY||e.wheelDeltaY===-3*e.deltaY))return
+ e.preventDefault()
+ wheelLast=now
+ if(rolling)return
+ wheelLock=now+600
+ go(Math.round(rail.scrollTop/rail.clientHeight)+Math.sign(e.deltaY))
+},{passive:false})
 document.addEventListener('keydown',e=>{
  if(e.defaultPrevented||e.altKey||e.ctrlKey||e.metaKey)return
  if(active){

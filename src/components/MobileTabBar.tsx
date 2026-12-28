@@ -11,7 +11,7 @@ const themeLabels: Record<ThemeMode, string> = {
 };
 
 export function MobileTabBar() {
-  const [active, setActive] = useState<string>("work");
+  const [active, setActive] = useState<string>("top");
   const { theme, cycleTheme } = useTheme();
 
   useEffect(() => {
@@ -22,22 +22,29 @@ export function MobileTabBar() {
 
     if (!elements.length) return;
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((e) => e.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
-        const topMost = visible[0]?.target.id;
-        if (topMost && topMost !== "top") setActive(topMost);
-      },
-      {
-        rootMargin: "-20% 0px -55% 0px",
-        threshold: [0.1, 0.25, 0.5],
-      },
-    );
+    // 화면 위쪽 40% 선을 지난 마지막 섹션이 현재 위치, 페이지 끝이면 마지막 섹션
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      const root = document.documentElement;
+      const atEnd = window.scrollY + window.innerHeight >= root.scrollHeight - 4;
+      const line = window.innerHeight * 0.4;
+      const passed = elements.filter((el) => el.getBoundingClientRect().top <= line);
+      const current = atEnd ? elements[elements.length - 1] : passed[passed.length - 1];
+      if (current) setActive(current.id);
+    };
+    const schedule = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
 
-    elements.forEach((el) => observer.observe(el));
-    return () => observer.disconnect();
+    schedule();
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", schedule);
+    };
   }, []);
 
   return (
@@ -49,7 +56,12 @@ export function MobileTabBar() {
         <a
           href="#top"
           data-cursor="drop"
-          className="flex min-w-0 flex-1 flex-col items-center justify-center gap-0.5 rounded-3xl px-1 py-2 text-[10px] font-bold tracking-wide text-[var(--text-muted)] transition hover:text-[var(--text)]"
+          aria-current={active === "top" ? "page" : undefined}
+          className={`flex min-w-0 flex-1 flex-col items-center justify-center gap-0.5 rounded-3xl px-1 py-2 text-[10px] font-bold tracking-wide transition ${
+            active === "top"
+              ? "bg-[var(--accent-soft)] text-[var(--accent)] shadow-[inset_0_1px_0_var(--glass-highlight)]"
+              : "text-[var(--text-muted)] hover:text-[var(--text)]"
+          }`}
           aria-label="Home"
         >
           <HomeIcon />

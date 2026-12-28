@@ -2,12 +2,12 @@ import { site } from "@/data/portfolio";
 
 export function Contact() {
   return (
-    <section id="contact" className="px-3 py-12 sm:px-5 sm:py-28" aria-labelledby="contact-title">
+    <section id="contact" className="px-3 py-12 sm:px-5 sm:py-20" aria-labelledby="contact-title">
       <div className="mx-auto" style={{ maxWidth: "var(--page-max)" }}>
         <div
           data-contact-glass
           data-cursor="drop"
-          className="contact-glass glass relative rounded-[var(--radius)] px-4 py-8 text-center sm:px-10 sm:py-14"
+          className="contact-glass glass relative rounded-[var(--radius)] px-4 py-8 text-center sm:px-10 sm:py-20"
         >
           <div
             data-contact-shine
@@ -20,11 +20,11 @@ export function Contact() {
           />
           <h2
             id="contact-title"
-            className="relative z-[1] font-[family-name:var(--font-display)] text-3xl font-bold tracking-tight sm:text-5xl"
+            className="relative z-[1] font-[family-name:var(--font-display)] text-3xl font-bold tracking-tight sm:text-6xl"
           >
             Contact
           </h2>
-          <p className="relative z-[1] mx-auto mt-4 max-w-md text-sm text-[var(--text-soft)] sm:text-base">
+          <p className="relative z-[1] mx-auto mt-4 max-w-md text-base text-[var(--text-soft)] sm:text-lg">
             협업·포지션 제안은 언제든 환영합니다.
           </p>
           <div className="relative z-[1] mt-8 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:flex-wrap sm:items-center">
@@ -36,9 +36,9 @@ export function Contact() {
               target="_blank"
               rel="noopener noreferrer"
               data-cursor="drop"
-              className="btn-ghost"
+              className="btn-primary"
             >
-              GitHub
+              GitHub에서 보기
             </a>
           </div>
         </div>

@@ -42,7 +42,16 @@ export function CursorFX() {
     };
     let raf = requestAnimationFrame(moveBlob);
 
+    gsap.set([blob, ring], { opacity: 0 });
+    let seen = false;
     const onMove = (e: PointerEvent) => {
+      if (!seen) {
+        seen = true;
+        blobPos.x = e.clientX;
+        blobPos.y = e.clientY;
+        gsap.to(blob, { opacity: 0.28, duration: 0.3 });
+        gsap.to(ring, { opacity: 0.45, duration: 0.3 });
+      }
       pos.x = e.clientX;
       pos.y = e.clientY;
     };

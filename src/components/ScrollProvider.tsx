@@ -106,7 +106,12 @@ export function ScrollProvider() {
                 gsap.fromTo(
                   shine,
                   { xPercent: -120, opacity: 0 },
-                  { xPercent: 120, opacity: 1, duration: 1.15, ease: "power2.inOut" },
+                  {
+                    xPercent: 300,
+                    duration: 1.4,
+                    ease: "power2.inOut",
+                    keyframes: { opacity: [0, 1, 0] },
+                  },
                 );
               },
             },

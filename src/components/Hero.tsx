@@ -61,46 +61,33 @@ export function Hero() {
   const headlineWords = site.headline.split(" ");
 
   return (
-    <section id="top" ref={rootRef} className="relative min-h-[100svh] overflow-hidden" aria-label="Hero">
+    <section id="top" ref={rootRef} className="on-dark relative -mt-[calc(var(--header-h)+1px)] min-h-[100svh] overflow-hidden bg-[#07090c]" aria-label="Hero">
       <div className="absolute inset-0" data-hero="visual">
-        <div className="absolute inset-0 overflow-hidden" data-hero="visual-img">
+        <div className="absolute inset-x-0 bottom-[15%] -top-[15%] overflow-hidden md:inset-y-0" data-hero="visual-img">
           <Image
             src="/images/IMG_1505.JPG"
             alt=""
             fill
-            priority
-            className="scale-105 object-cover object-[58%_28%] sm:object-[54%_24%] lg:object-[50%_22%]"
-            style={{ opacity: "var(--hero-image-opacity)" }}
+            preload
+            className="object-cover object-[60%_50%] md:object-[50%_54%]"
             sizes="100vw"
           />
         </div>
-        <div
-          className="absolute inset-0"
-          style={{
-            background:
-              "linear-gradient(to bottom, var(--hero-veil-from), var(--hero-veil-via), var(--bg-deep))",
-          }}
-        />
-        <div
-          className="absolute inset-0"
-          style={{
-            background: "radial-gradient(ellipse at 35% 35%, var(--hero-glow), transparent 55%)",
-          }}
-        />
+        <div className="hero-shade absolute inset-0" />
       </div>
 
       <div
         data-hero="content"
-        className="relative mx-auto flex min-h-[100svh] w-full flex-col justify-end px-3 pb-14 pt-[calc(var(--header-h)+1.5rem)] sm:px-5 sm:pb-24"
+        className="relative mx-auto flex min-h-[100svh] w-full flex-col justify-end px-5 pb-[calc(7rem+env(safe-area-inset-bottom))] pt-[calc(var(--header-h)+1.5rem)] md:pb-20"
         style={{ maxWidth: "var(--page-max)" }}
       >
         <p
           data-hero="brand"
-          className="hero-brand mb-3 font-[family-name:var(--font-display)] text-5xl font-extrabold tracking-[-0.04em] sm:mb-5 sm:text-7xl md:text-[7.5rem] md:leading-[0.95]"
+          className="hero-brand mb-3 font-[family-name:var(--font-display)] text-6xl font-extrabold tracking-[-0.04em] sm:mb-5 sm:text-7xl md:text-[7.5rem] md:leading-[0.95]"
         >
           {site.brand}
         </p>
-        <h1 className="max-w-2xl text-lg font-medium leading-snug tracking-tight text-[var(--text)] sm:text-2xl md:text-3xl">
+        <h1 className="max-w-[17rem] text-[1.45rem] font-semibold leading-snug tracking-tight text-[var(--text)] sm:max-w-md sm:text-3xl md:text-[2.1rem]">
           {headlineWords.map((word, index) => (
             <span
               key={`${word}-${index}`}
@@ -113,11 +100,11 @@ export function Hero() {
         </h1>
         <p
           data-hero="desc"
-          className="mt-3 max-w-xl text-sm leading-relaxed text-[var(--text-soft)] sm:mt-4 sm:text-base"
+          className="mt-3 max-w-md break-keep text-[15px] leading-relaxed text-[var(--text-soft)] sm:mt-4 sm:text-[17px]"
         >
           {site.description}
         </p>
-        <div data-hero="cta" className="mt-7 flex w-full flex-col gap-3 sm:mt-8 sm:w-auto sm:flex-row sm:flex-wrap sm:items-center">
+        <div data-hero="cta" className="mt-6 flex w-full gap-3 sm:mt-8 sm:w-auto sm:flex-wrap sm:items-center">
           <a href="#work" data-cursor="drop" className="btn-primary">
             경력 보기
           </a>

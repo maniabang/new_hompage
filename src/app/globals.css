@@ -9,8 +9,8 @@
   --bg-mid: #121c26;
   --bg-end: #0e1620;
   --text: #e8eef4;
-  --text-soft: #a8b4c0;
-  --text-muted: #7a8794;
+  --text-soft: #b9c4cf;
+  --text-muted: #94a2b0;
   --accent: #3ecfba;
   --accent-fg: #06221e;
   --accent-soft: rgba(62, 207, 186, 0.16);
@@ -22,10 +22,6 @@
   --chip-bg: rgba(255, 255, 255, 0.05);
   --chip-bg-hover: rgba(255, 255, 255, 0.1);
   --header-bg: rgba(12, 18, 24, 0.55);
-  --hero-veil-from: rgba(12, 18, 24, 0.22);
-  --hero-veil-via: rgba(12, 18, 24, 0.48);
-  --hero-glow: rgba(62, 207, 186, 0.16);
-  --hero-image-opacity: 0.52;
   --shadow: 0 8px 32px rgba(0, 0, 0, 0.28);
   --body-glow-a: rgba(62, 207, 186, 0.22);
   --body-glow-b: rgba(80, 140, 200, 0.2);
@@ -43,13 +39,14 @@
   --cursor-ring-glow: rgba(62, 207, 186, 0.08);
 }
 
-html.dark {
+html.dark,
+.on-dark {
   --bg-deep: #0c1218;
   --bg-mid: #121c26;
   --bg-end: #0e1620;
   --text: #e8eef4;
-  --text-soft: #a8b4c0;
-  --text-muted: #7a8794;
+  --text-soft: #b9c4cf;
+  --text-muted: #94a2b0;
   --accent: #3ecfba;
   --accent-fg: #06221e;
   --accent-soft: rgba(62, 207, 186, 0.16);
@@ -61,10 +58,6 @@ html.dark {
   --chip-bg: rgba(255, 255, 255, 0.05);
   --chip-bg-hover: rgba(255, 255, 255, 0.1);
   --header-bg: rgba(12, 18, 24, 0.55);
-  --hero-veil-from: rgba(12, 18, 24, 0.22);
-  --hero-veil-via: rgba(12, 18, 24, 0.48);
-  --hero-glow: rgba(62, 207, 186, 0.16);
-  --hero-image-opacity: 0.52;
   --shadow: 0 8px 32px rgba(0, 0, 0, 0.28);
   --body-glow-a: rgba(62, 207, 186, 0.22);
   --body-glow-b: rgba(80, 140, 200, 0.2);
@@ -87,8 +80,8 @@ html.light {
   --bg-mid: #e4ebf2;
   --bg-end: #d9e3ec;
   --text: #14202b;
-  --text-soft: #4b5c6b;
-  --text-muted: #6a7c8b;
+  --text-soft: #3f4f5d;
+  --text-muted: #566876;
   --accent: #0f8f82;
   --accent-fg: #f4fffc;
   --accent-soft: rgba(15, 143, 130, 0.12);
@@ -100,10 +93,6 @@ html.light {
   --chip-bg: rgba(255, 255, 255, 0.55);
   --chip-bg-hover: rgba(255, 255, 255, 0.85);
   --header-bg: rgba(238, 243, 247, 0.72);
-  --hero-veil-from: rgba(238, 243, 247, 0.18);
-  --hero-veil-via: rgba(238, 243, 247, 0.55);
-  --hero-glow: rgba(15, 143, 130, 0.14);
-  --hero-image-opacity: 0.42;
   --shadow: 0 10px 28px rgba(20, 40, 60, 0.1);
   --body-glow-a: rgba(15, 143, 130, 0.16);
   --body-glow-b: rgba(90, 140, 180, 0.14);
@@ -306,8 +295,8 @@ a {
   border-radius: 999px;
   border: 1px solid color-mix(in srgb, var(--line) 90%, transparent);
   background: color-mix(in srgb, var(--chip-bg) 92%, transparent);
-  color: var(--text-muted);
-  font-size: 0.75rem;
+  color: var(--text-soft);
+  font-size: 0.8125rem;
   font-weight: 500;
   line-height: 1.2;
   backdrop-filter: blur(10px) saturate(140%);
@@ -350,21 +339,62 @@ a {
   overflow: hidden;
 }
 
-.contact-glass::after {
-  content: "";
-  position: absolute;
-  inset: -40% auto auto -20%;
-  width: 55%;
-  height: 120%;
-  background: linear-gradient(
-    115deg,
-    transparent 20%,
-    color-mix(in srgb, var(--accent) 22%, transparent) 48%,
-    transparent 72%
-  );
-  opacity: 0.55;
-  transform: translateX(-30%) rotate(12deg);
-  pointer-events: none;
+.contact-glass {
+  background:
+    radial-gradient(60% 120% at 50% 120%, var(--accent-soft), transparent 70%),
+    var(--glass);
+}
+
+/* 첫 화면 사진은 밝은 테마에서도 밤 그대로 두고, 글자 뒤만 어둡게 */
+.on-dark {
+  color: var(--text);
+}
+
+.hero-shade {
+  background:
+    linear-gradient(to bottom, rgba(7, 9, 12, 0.5), transparent 22%),
+    linear-gradient(to top, rgba(7, 9, 12, 0.94) 8%, rgba(7, 9, 12, 0.66) 34%, transparent 58%);
+}
+
+@media (min-width: 768px) {
+  .hero-shade {
+    background:
+      linear-gradient(to bottom, rgba(7, 9, 12, 0.5), transparent 20%),
+      linear-gradient(to right, rgba(7, 9, 12, 0.84), rgba(7, 9, 12, 0.45) 36%, transparent 58%),
+      linear-gradient(to top, rgba(7, 9, 12, 0.72), transparent 34%);
+  }
+}
+
+/* Side project phones */
+.phones {
+  align-self: stretch;
+  overflow: hidden;
+  background: radial-gradient(90% 90% at 60% 100%, var(--accent-soft), transparent 70%);
+}
+
+.phone {
+  position: relative;
+  aspect-ratio: 9 / 18.5;
+  overflow: hidden;
+  border: 4px solid #10161c;
+  border-radius: 22px;
+  margin-bottom: 2.5rem;
+  box-shadow: 0 18px 40px rgba(6, 14, 22, 0.28);
+  transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.3, 1);
+}
+
+.phone.mt-10 {
+  margin-bottom: 0;
+}
+
+@media (hover: hover) {
+  article:hover .phone {
+    transform: translateY(-8px);
+  }
+
+  article:hover .phone.mt-10 {
+    transform: translateY(8px);
+  }
 }
 
 /* Career timeline */
@@ -413,14 +443,14 @@ a {
 
 .timeline-rail-company {
   font-family: var(--font-display);
-  font-size: 0.875rem;
+  font-size: 1rem;
   font-weight: 700;
   letter-spacing: -0.02em;
   color: var(--text);
 }
 
 .timeline-rail-period {
-  font-size: 0.72rem;
+  font-size: 0.8125rem;
   color: var(--text-muted);
 }
 
@@ -545,6 +575,8 @@ a {
   }
 
   .timeline-meta {
+    position: sticky;
+    top: calc(var(--header-h) + 1.5rem);
     text-align: right;
     padding-top: 0.15rem;
   }

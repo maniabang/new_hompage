@@ -117,7 +117,7 @@ export function Experience() {
     <section
       id="work"
       ref={rootRef}
-      className="px-3 py-10 sm:px-5 sm:py-28"
+      className="px-3 py-10 sm:px-5 sm:py-20"
       aria-labelledby="work-title"
     >
       <div className="mx-auto" style={{ maxWidth: "var(--page-max)" }}>
@@ -127,11 +127,11 @@ export function Experience() {
           </p>
           <h2
             id="work-title"
-            className="mt-2 font-[family-name:var(--font-display)] text-3xl font-bold tracking-tight sm:text-4xl"
+            className="mt-2 font-[family-name:var(--font-display)] text-[2rem] font-bold leading-tight tracking-[-0.03em] sm:text-5xl"
           >
             Work
           </h2>
-          <p className="mt-3 max-w-xl text-sm text-[var(--text-soft)] sm:text-base">
+          <p className="mt-3 max-w-xl break-keep text-[15px] text-[var(--text-soft)] sm:text-lg">
             {careerSpan.from}부터 {careerSpan.to}까지, 회사별 핵심 프로젝트를 타임라인으로
             정리했습니다.
           </p>
@@ -140,7 +140,7 @@ export function Experience() {
         {/* At-a-glance career rail */}
         <nav
           data-timeline-rail
-          className="timeline-rail mt-7 grid grid-cols-2 gap-2 sm:mt-10 sm:flex sm:flex-wrap"
+          className="timeline-rail mt-7 grid grid-cols-2 gap-2 sm:mt-10 md:grid-cols-4 md:gap-3"
           aria-label="경력 한눈에 보기"
         >
           {experiences.map((exp, index) => (
@@ -187,7 +187,7 @@ export function Experience() {
 
                   <div data-timeline-body className="timeline-body min-w-0">
                     <header className="mb-3 sm:mb-5">
-                      <h3 className="font-[family-name:var(--font-display)] text-xl font-bold tracking-tight sm:text-2xl">
+                      <h3 className="font-[family-name:var(--font-display)] text-2xl font-bold tracking-tight sm:text-[1.75rem]">
                         {exp.company}
                       </h3>
                       <p className="mt-1.5 text-sm leading-relaxed text-[var(--text-soft)] sm:text-[15px]">
@@ -208,10 +208,10 @@ export function Experience() {
                               {String(projectIndex + 1).padStart(2, "0")}
                             </span>
                             <div className="min-w-0 flex-1">
-                              <h4 className="text-base font-semibold tracking-tight sm:text-lg">
+                              <h4 className="break-keep text-[17px] font-semibold tracking-tight sm:text-xl">
                                 {project.title}
                               </h4>
-                              <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-[var(--text-soft)] md:line-clamp-none">
+                              <p className="mt-2 line-clamp-2 text-[15px] leading-relaxed text-[var(--text-soft)] md:line-clamp-none md:text-base">
                                 {project.summary}
                               </p>
 
@@ -238,16 +238,20 @@ export function Experience() {
                                     </span>
                                   ))}
                                 </div>
-                                <ul className="mt-4 space-y-2 text-sm text-[var(--text-muted)]">
+                                <ul
+                                  className={`mt-4 grid gap-x-8 gap-y-2.5 text-[15px] leading-relaxed text-[var(--text-soft)] ${
+                                    project.achievements.length > 5 ? "xl:grid-cols-2" : ""
+                                  }`}
+                                >
                                   {project.achievements.map((item) => (
                                     <li key={item} className="flex gap-2">
-                                      <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-[var(--accent)]" />
+                                      <span className="mt-[0.65em] h-1 w-1 shrink-0 rounded-full bg-[var(--accent)]" />
                                       <span>{item}</span>
                                     </li>
                                   ))}
                                 </ul>
                                 {project.note ? (
-                                  <p className="mt-3 text-xs text-[var(--text-muted)]">{project.note}</p>
+                                  <p className="mt-3 text-[13px] text-[var(--text-muted)]">{project.note}</p>
                                 ) : null}
                               </MobileCollapse>
                             </div>

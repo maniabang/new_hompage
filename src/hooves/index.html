@@ -218,6 +218,11 @@ details{border-top:1px solid #0002;font-size:15px;line-height:1.7}details:last-o
 }
 @media(prefers-reduced-motion:reduce){.view{transform:none}}
 @media(hover:hover){.chip:not([aria-pressed=true]):hover{background:#d9d9d6}.add:hover{background:var(--ink);color:#fff}.solid:hover{background:#34343a}.line:hover{background:#e4e4e2}}
+/* 사진 밝기와 상관없이 로고가 읽히도록 홈에서는 흰 로고와 옅은 그늘을 쓴다. */
+main[data-view=home] .logo{color:#fff;text-shadow:0 0 18px #0004}
+.stage:after{background:linear-gradient(#0006,#0000 19%,#0000 54%,#0009)}
+@media(max-width:760px){.stage:after{background:linear-gradient(#0007,#0000 17%,#0000 48%,#000a 96%)}}
+@media(min-width:761px){main[data-view=item] .logo{color:#fff;text-shadow:0 0 18px #0004}main[data-view=item] header:before{content:"";position:absolute;inset:0 42% auto 0;height:150px;background:linear-gradient(#0007,#0000);z-index:-1}}
 /* Motion: photos rise with the finger, text follows the same scroll position */
 *{-webkit-tap-highlight-color:transparent}button,a,summary{touch-action:manipulation}
 .frame{will-change:transform}
@@ -254,7 +259,7 @@ details{border-top:1px solid #0002;font-size:15px;line-height:1.7}details:last-o
 <main aria-label="RENSE 컬렉션 시안">
 <div class="stage">
  <div class="pane detail" aria-hidden="true"></div>
- <div class="pane look"><img class="frame" fetchpriority="high" src="/campaign/f1-960.webp" alt="세일러 카라 모헤어 가디건을 입은 모델"></div>
+ <div class="pane look"><img class="frame" fetchpriority="high" src="/campaign/f1-960.webp?v=5c8c7477" alt="세일러 카라 모헤어 가디건을 입은 모델"></div>
 </div>
 <div class="steps" aria-hidden="true" tabindex="-1"></div>
 <header><div class="logo"><a href="#" aria-label="RENSE 첫 화면">RENSE</a><span>제안 시안</span></div>
@@ -409,8 +414,8 @@ document.addEventListener('pointerdown',e=>{if(!nav.contains(e.target)&&e.target
 document.addEventListener('touchstart',()=>{},{passive:true}) // lets iOS show :active
 mobile.onchange=()=>{gesture=null;blockClick=false;nav.classList.remove('dragging');dismiss()}
 
-const cuts=[{"look": 0, "detail": 0, "title": "세일러 카라 모헤어 가디건", "alt": "세일러 카라 모헤어 가디건 착용 사진", "price": 89000, "id": 1, "dp": "50% 18%", "lp": "42% 20%"}, {"look": 1, "detail": 1, "title": "오트밀 터틀넥 스웨터", "alt": "오트밀 터틀넥 스웨터 착용 사진", "price": 72000, "id": 2, "dp": "50% 25%", "lp": "50% 30%"}, {"look": 2, "detail": 2, "title": "라벤더 하프집업 니트", "alt": "라벤더 하프집업 니트 착용 사진", "price": 78000, "id": 3, "dp": "50% 20%", "lp": "45% 10%"}, {"look": 3, "detail": 3, "title": "스트라이프 오버핏 티셔츠", "alt": "스트라이프 오버핏 티셔츠 착용 사진", "price": 48000, "id": 4, "dp": "50% 20%", "lp": "50% 40%"}, {"look": 4, "detail": 4, "title": "소매 배색 후드 집업 니트", "alt": "소매 배색 후드 집업 니트 착용 사진", "price": 98000, "id": 5, "dp": "50% 25%", "lp": "55% 20%"}]
-const src=(k,size)=>'/campaign/'+k+(size==='s'?'-480':'-960')+'.webp'
+const cuts=[{"look": 0, "detail": 0, "title": "세일러 카라 모헤어 가디건", "alt": "세일러 카라 모헤어 가디건 착용 사진", "price": 89000, "id": 1, "dp": "40% 40%", "lp": "18% 40%"}, {"look": 1, "detail": 1, "title": "오트밀 터틀넥 스웨터", "alt": "오트밀 터틀넥 스웨터 착용 사진", "price": 72000, "id": 2, "dp": "60% 30%", "lp": "60% 30%"}, {"look": 2, "detail": 2, "title": "라벤더 하프집업 니트", "alt": "라벤더 하프집업 니트 착용 사진", "price": 78000, "id": 3, "dp": "50% 35%", "lp": "40% 28%"}, {"look": 3, "detail": 3, "title": "스트라이프 오버핏 티셔츠", "alt": "스트라이프 오버핏 티셔츠 착용 사진", "price": 48000, "id": 4, "dp": "45% 35%", "lp": "50% 20%"}, {"look": 4, "detail": 4, "title": "소매 배색 후드 집업 니트", "alt": "소매 배색 후드 집업 니트 착용 사진", "price": 98000, "id": 5, "dp": "55% 30%", "lp": "48% 55%"}]
+const src=(k,size)=>'/campaign/'+k+(size==='s'?'-480':'-960')+'.webp?v=5c8c7477'
 const reduced=matchMedia('(prefers-reduced-motion: reduce)')
 const rail=$('.steps')
 let current=0,scrollFrame=0,waiting=0

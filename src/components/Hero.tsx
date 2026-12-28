@@ -69,7 +69,7 @@ export function Hero() {
             alt=""
             fill
             preload
-            className="object-cover object-[60%_50%] md:object-[50%_54%]"
+            className="scale-[1.02] object-cover object-[60%_50%] opacity-40 blur-[1px] saturate-[0.7] md:object-[50%_54%]"
             sizes="100vw"
           />
         </div>

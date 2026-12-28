@@ -15,12 +15,14 @@ assert.match(demo.headers.get("cache-control"), /no-store/);
 assert.match(demo.headers.get("x-robots-tag"), /noindex/);
 const html = await demo.text();
 assert.deepEqual([...html.matchAll(/<button class="tab" data-panel="([^"]+)"/g)].map(m => m[1]),
-  ["Shop", "Archive", "Brand", "Account", "Bag"]);
+  ["Shop", "Archive", "Account", "Bag"]);
 assert.doesNotMatch(html, /<a [^>]*class="tab"|product\/search|>Search</i);
-assert.doesNotMatch(html, /<form|<input/);
+// The sample login and signup forms must have nowhere to send what people type, and must say so.
+assert.doesNotMatch(html, /<form[^>]*\saction=|formaction=|fetch\(|XMLHttpRequest|sendBeacon|WebSocket\(/);
+assert.match(html, /입력한 내용은 저장하거나 보내지 않습니다/);
 assert.match(html, /제안 시안/);
 const outside = [...html.matchAll(/<a [^>]*href="(https[^"]+)"/g)].map(match => new URL(match[1]).hostname);
-assert.deepEqual([...new Set(outside)].sort(), ["rense.kr", "www.instagram.com"]);
+assert.deepEqual([...new Set(outside)].sort(), ["www.instagram.com"]);
 assert.doesNotMatch(html, /process\.env|SESSION_SECRET|DATABASE_URL|SUPABASE_SERVICE_ROLE_KEY/);
 for (const port of [4341, 4342]) {
   const expected = port === 4341 ? 200 : 404;

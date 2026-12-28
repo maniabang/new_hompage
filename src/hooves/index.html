@@ -1,8 +1,8 @@
 <!doctype html><html lang="ko"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
-<link rel="preload" as="image" media="(min-width:761px)" imagesrcset="/campaign/0-480.webp 480w, /campaign/0-768.webp 768w" imagesizes="58vw" fetchpriority="high">
-<title>Hooves — After Rain</title>
+<title>RENSE 제안 시안</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23151517'/%3E%3Ctext x='16' y='23' text-anchor='middle' font-family='Helvetica,Arial' font-weight='700' font-size='20' fill='white'%3ER%3C/text%3E%3C/svg%3E">
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#272523;color:white;font:14px Arial,sans-serif;--pad:clamp(20px,3vw,64px)}
@@ -52,8 +52,7 @@ header{z-index:2;top:env(safe-area-inset-top);pointer-events:none}
 
 }
 
-.detail{background:url(data:image/webp;base64,UklGRn4AAABXRUJQVlA4IHIAAAAwBQCdASoYACAAPsFQoEqnpKMhsBgMAPAYCWIAuwA0b+I1fWv7gDbDRp0qfjI6M1vQoAD++RB3dFepp72Adle0utCrLkudCjjug+9uIF+K6TGPhGgdo/1e3Cm3Bl/7FitqvyazjkBK57MnGICulKiAAAA=) center 24% / cover}
-.look{background:url(data:image/webp;base64,UklGRpQAAABXRUJQVlA4IIgAAADwBQCdASoYADAAPsFSokunpKMhsBqoAPAYCWUAwNwWYnz2hZYKXWIMg+0jrqHiXS22TaRL7e6ZAAD+6+Eg5WZVl1tQoSdzdfiY5SrwuUyOr9Vy3/oe/uxUm4nZc0FaUQNn2zQ7TcmqG97966m16FstLK0dpxO+EsgJmy5CwXOMIj+N1OeTXgAA) center 9% / cover}
+.detail,.look{background:#e6e5e6}
 
 .logo{font:clamp(34px,4vw,54px)/1 'Times New Roman',serif;letter-spacing:-.07em}
 nav{display:flex;align-items:center;pointer-events:auto;position:relative;gap:clamp(12px,2vw,36px);font-size:16px}
@@ -130,55 +129,145 @@ nav{display:flex;align-items:center;pointer-events:auto;position:relative;gap:cl
  footer{bottom:calc(var(--safe) + 82px)}
  nav{bottom:calc(var(--safe) + 8px)}
 }
+
+/* RENSE: bright studio photos, black type, one product link per look */
+body{background:#e6e5e6;font-family:"Helvetica Neue",Helvetica,"Apple SD Gothic Neo",sans-serif;--ink:#141414}
+.stage{background:#e6e5e6;gap:0}
+.frame,.look .frame{object-position:var(--p,center 20%)}
+.stage:after{background:linear-gradient(#fff9,transparent 17%,transparent 52%,#0009)}
+header{background:none;color:var(--ink)}
+.logo{font:700 clamp(28px,2.7vw,42px)/1 "Helvetica Neue",Helvetica,sans-serif;letter-spacing:-.045em}
+.logo span{font:500 12px/1 "Apple SD Gothic Neo",sans-serif;letter-spacing:0;margin-left:10px;vertical-align:middle;border:1px solid;border-radius:20px;padding:4px 8px}
+.tab:after{background:var(--ink)}
+h1{font:700 clamp(58px,7.2vw,140px)/.95 "Helvetica Neue",Helvetica,sans-serif;letter-spacing:-.06em;margin:0}
+.buy{pointer-events:auto;background:#fff;color:var(--ink);padding:14px 18px;min-width:min(360px,34vw);justify-content:space-between;gap:22px;border-radius:4px;transition:background .2s}
+.buy:hover{background:#ecebf3}
+.buy b{display:block;font:600 16px/1.35 "Helvetica Neue",Helvetica,sans-serif;letter-spacing:-.015em}.buy small{display:block;font:500 13px/1.4 "Apple SD Gothic Neo",sans-serif;letter-spacing:0;text-transform:none;color:#4c4a55}
+.buy em{font:600 15px/1 "Apple SD Gothic Neo",sans-serif;white-space:nowrap}
+#dots{position:absolute;z-index:2;right:var(--pad);top:50%;transform:translateY(-50%);display:grid;color:var(--ink);font:600 13px/1 "Helvetica Neue",sans-serif;justify-items:end}
+#dots button{min-height:30px;min-width:44px;justify-content:flex-end;gap:8px}#dots i{display:block;width:14px;height:2px;background:currentColor;opacity:.45;transition:width .3s,opacity .3s}#dots [aria-current=true] i{width:34px;opacity:1}#dots span{opacity:0;transition:opacity .3s}#dots [aria-current=true] span{opacity:1}
+nav:after,.panel{background:linear-gradient(145deg,#fffc,#fff9),#f4f3f6d9;box-shadow:0 12px 34px #0002,inset 0 1px 1px #fff}
+.panel{color:var(--ink);text-shadow:none}.panel small{color:#55525f;border-color:#0002}.panel [aria-current=true]:after{background:var(--ink)}
+.panel :is(a,button):is(:hover,:focus-visible,:active){background:#0000000f}.panel :focus-visible{outline-color:#27366f}
+button:focus-visible,a:focus-visible{outline-color:#27366f}
+#caption{font:600 16px/1.35 "Helvetica Neue",Helvetica,sans-serif;letter-spacing:-.015em}
+#dots{background:#ffffffb8;border-radius:22px;padding:8px 10px}#dots button{min-height:26px}
+@media(min-width:761px){.panel{width:340px;top:calc(100% + 8px)}nav{padding:0 22px;border-radius:30px;background:#ffffffc4;-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}nav:after{content:none}header{padding-right:calc(var(--pad) - 6px)}}
+@media(max-width:760px){#caption{display:block;font-size:14px}#dots{padding:6px 8px;transform:none;top:15%}#dots button{min-height:24px;min-width:30px}#dots i{width:10px}#dots [aria-current=true] i{width:16px}}
+@media(max-width:760px){
+ .logo{font-size:27px}h1{font-size:clamp(46px,14.5vw,76px);margin:0 0 14px}
+ footer{bottom:calc(var(--safe) + 94px);padding-inline:14px}.buy{width:100%;min-width:0}
+ .stage:after{background:linear-gradient(#fff9,transparent 13%,transparent 50%,#000b 96%)}
+ #dots{top:38%;right:12px}.tab{color:var(--ink);text-shadow:none;font-family:"Helvetica Neue",Helvetica,sans-serif}
+ nav:before{background:#14141418;box-shadow:none}
+}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){nav:after,.panel{background:#f7f6f9}}
+/* Shop views: list and item open over the campaign, Back returns to the same spot */
+.view{position:absolute;inset:0;z-index:1;background:#f3f3f2;color:var(--ink);overflow-y:auto;overscroll-behavior:contain;padding:104px var(--pad) 80px;opacity:0;visibility:hidden;transform:translateY(14px);transition:opacity .22s,transform .22s,visibility 0s .22s}
+.view.on{opacity:1;visibility:visible;transform:none;transition:opacity .22s,transform .22s}
+.view h2,.view h3,.view p{margin:0}.view h2{font:700 clamp(30px,3.4vw,50px)/1.1 "Helvetica Neue","Apple SD Gothic Neo",sans-serif;letter-spacing:-.045em;outline:0}
+.view h3{font-size:17px;letter-spacing:-.02em}
+body{font-family:"Helvetica Neue","Apple SD Gothic Neo",sans-serif;letter-spacing:-.015em;word-break:keep-all}
+main[data-view]:not([data-view=home]) footer,main[data-view]:not([data-view=home]) #dots{visibility:hidden}
+.logo{pointer-events:auto}.logo a{min-height:0;gap:0;font:inherit;letter-spacing:inherit}
+footer p{margin:12px 0 0;font-size:16px;line-height:1.5}
+.buy{text-align:left}.buy em{font-style:normal}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:22px 0 26px}
+.chip{min-height:42px;padding:0 16px;border-radius:21px;background:#e4e4e2;font-size:15px;transition:background .15s}
+.chip:hover{background:#d9d9d6}.chip[aria-pressed=true]{background:var(--ink);color:#fff}
+.sw{width:42px;min-width:42px;height:42px;min-height:42px;border-radius:50%;padding:0;box-shadow:inset 0 0 0 7px #f3f3f2,0 0 0 1px #0002}.sw[aria-pressed=true]{box-shadow:inset 0 0 0 7px #f3f3f2,0 0 0 2px var(--ink)}
+.gap{width:1px;height:24px;background:#0002;margin:0 8px}.count{margin-left:auto;font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:34px 14px}
+.card{position:relative;container-type:inline-size}.card>a{display:block;min-width:0;min-height:0}.card figure,.shot{margin:0;position:relative;aspect-ratio:4/5;overflow:hidden;background:#dddcda}
+.card img,.shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.card img+img{opacity:0;transition:opacity .3s}@media(hover:hover){.card:hover img+img{opacity:1}}
+.card b,.card span{display:block;font-size:15px;line-height:1.45}.card b{font-weight:600;margin-top:11px;padding-right:46px}.card span{color:#55555a}
+.add{position:absolute;right:0;top:calc(125cqw + 8px);min-width:42px;width:42px;height:42px;min-height:42px;border-radius:50%;background:#e4e4e2;font-size:21px;line-height:1}
+.add:hover{background:var(--ink);color:#fff}
+.none{padding:70px 0;font-size:17px;line-height:1.7}.none button{margin-top:14px}
+.solid{background:var(--ink);color:#fff;border-radius:4px;padding:0 22px;min-height:54px;font-size:16px;font-weight:600}.solid:hover{background:#34343a}
+.line{border-radius:4px;padding:0 22px;min-height:54px;font-size:16px;font-weight:600;box-shadow:inset 0 0 0 1px var(--ink)}.line:hover{background:#e4e4e2}
+#item{padding-left:0;padding-right:0;padding-top:0}.item{display:grid;grid-template-columns:58% 42%}.shots{display:grid;gap:4px}.shots .shot{aspect-ratio:4/5}
+.info{position:sticky;top:0;align-self:start;padding:112px var(--pad) 40px clamp(24px,3.4vw,60px);max-width:640px}
+.back{min-height:44px;margin-bottom:14px;font-size:15px;justify-content:flex-start}
+.price{font-size:21px;font-weight:600;margin:10px 0 0!important}.desc{margin:12px 0 26px!important;font-size:16px;line-height:1.65;color:#3c3c41}
+.fit{background:#e9e9e7;border-radius:6px;padding:18px;margin-bottom:16px}.fit .bar{margin:12px 0}.fit .chip{background:#fff;flex:1;padding:0;min-width:64px}.fit .chip[aria-pressed=true]{background:var(--ink)}
+.fit p{font-size:15px;line-height:1.6}.fit small{display:block;margin-top:6px;font:13px/1.5 "Apple SD Gothic Neo",sans-serif;letter-spacing:0;text-transform:none;color:#55555a}
+.eta{display:flex;justify-content:space-between;font-size:15px;padding:4px 0 16px}
+.cta{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.set{display:grid;grid-template-columns:72px 1fr auto;gap:14px;align-items:center;margin:26px 0;font-size:15px;line-height:1.5}.set img{width:72px;height:90px;object-fit:cover;display:block}.set b{display:block;font-weight:600}
+.set .chip{background:#e4e4e2}
+details{border-top:1px solid #0002;font-size:15px;line-height:1.7}details:last-of-type{border-bottom:1px solid #0002}summary{cursor:pointer;padding:15px 0;font-weight:600;list-style:none;display:flex;justify-content:space-between}summary::-webkit-details-marker{display:none}summary:after{content:"+";font-size:19px;line-height:1.2}details[open] summary:after{content:"–"}details p{padding-bottom:16px}
+.sample{font-size:13px;color:#66666b;margin-top:22px!important;line-height:1.6}
+/* Bag lives in the menu panel, so nobody leaves the page to edit it */
+#bag:not([hidden]){display:block;padding:16px}.tab i{font-style:normal;font-size:12px;font-weight:600;min-width:19px;height:19px;line-height:19px;border-radius:10px;background:var(--ink);color:#fff;text-align:center;padding:0 5px}
+.tab i:empty{display:none}
+.row{display:grid;grid-template-columns:58px 1fr auto;gap:12px;padding:10px 0;font-size:14px;line-height:1.5}.panel .row img{width:58px;height:72px;border-radius:2px}.row b{display:block;font-weight:600}
+.qty{display:flex;align-items:center;margin-left:-10px}.panel .qty button{min-width:38px;min-height:38px;justify-content:center;padding:0;font-size:18px}
+.free{height:4px;border-radius:2px;background:#0002;margin:8px 0 14px;overflow:hidden}.free i{display:block;height:100%;background:var(--ink);transition:width .3s}
+.sum{display:flex;justify-content:space-between;padding:12px 0;font-size:16px;font-weight:600;border-top:1px solid #0002}#bag p{margin:4px 0;font-size:15px;line-height:1.6}
+.panel .solid{width:100%;justify-content:center;border-radius:4px}.panel .solid:hover,.panel .solid:active{background:#34343a}
+#toast{position:absolute;z-index:3;left:50%;bottom:34px;transform:translate(-50%,20px);opacity:0;visibility:hidden;background:var(--ink);color:#fff;border-radius:4px;padding:0 8px 0 18px;min-height:50px;display:flex;align-items:center;gap:8px;font-size:15px;white-space:nowrap;transition:.2s}#toast.on{opacity:1;visibility:visible;transform:translate(-50%,0)}#toast button{padding:0 12px;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+@media(min-width:761px){.panel{width:360px}main[data-view]:not([data-view=home]) nav{background:#ffffffe0}header{padding-bottom:0;height:86px}main[data-view=shop] header{background:linear-gradient(#f3f3f2 70%,#f3f3f200)}}
+@media(max-width:1050px) and (min-width:761px){.grid{grid-template-columns:repeat(3,1fr)}.cta{grid-template-columns:1fr}}
+@media(max-width:760px){
+ .view{padding:74px 14px calc(var(--safe) + 120px)}.grid{grid-template-columns:1fr 1fr;gap:26px 8px}.card b,.card span{font-size:14px}
+ main[data-view]:not([data-view=home]) header:before{content:"";position:absolute;inset:0;height:62px;background:#f3f3f2f2;z-index:-1}
+ .bar{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-14px;padding-inline:14px}.bar>*{flex-shrink:0}.count{margin-left:8px}.fit .bar{margin-inline:0;padding:0}.fit .chip{flex-shrink:1;min-width:0}
+ #item{padding-top:62px;padding-bottom:calc(var(--safe) + 190px)}.item{display:block}.shots{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;gap:2px}.shots .shot{flex:0 0 92%;scroll-snap-align:start}.info{position:static;padding:18px 16px 0}
+ .cta{position:fixed;z-index:2;left:8px;right:8px;bottom:calc(var(--safe) + 90px);background:#f3f3f2ee;padding:8px;border-radius:8px;box-shadow:0 6px 24px #0002}
+ footer p{margin:0 0 14px;font-size:15px}#toast{bottom:calc(var(--safe) + 170px)}
+ .tab{position:relative}.tab i{position:absolute;top:3px;left:calc(50% + 5px)}.view .sample{margin-bottom:0}
+}
+@media(prefers-reduced-motion:reduce){.view{transform:none}}
 </style>
-<main aria-label="After Rain 패션 캠페인">
+<main aria-label="RENSE 컬렉션 시안">
 <div class="stage">
  <div class="pane detail" aria-hidden="true"></div>
- <div class="pane look"><img class="frame" fetchpriority="high" src="/campaign/4-508.webp" alt="버건디 가죽 재킷을 입은 모델"></div>
+ <div class="pane look"><img class="frame" fetchpriority="high" src="/campaign/f1-960.webp" alt="세일러 카라 모헤어 가디건을 입은 모델"></div>
 </div>
 <div class="steps" aria-hidden="true" tabindex="-1"></div>
-<header><div class="logo">Hooves</div>
+<header><div class="logo"><a href="#" aria-label="RENSE 첫 화면">RENSE</a><span>제안 시안</span></div>
 <nav aria-label="주요 메뉴">
 <button class="tab" data-panel="Shop" aria-expanded="false" aria-controls="shop">
  <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 3a3 3 0 0 0 6 0l6 3-2 5-3-1v11H8V10l-3 1-2-5z"/></svg>Shop</button>
 <div class="panel" id="shop" hidden>
- <a href="https://hooves.kr/product/list.html?cate_no=47">Shop All</a>
- <a href="https://hooves.kr/product/list.html?cate_no=24">Outerwears</a>
- <a href="https://hooves.kr/product/list.html?cate_no=25">Tops</a>
- <a href="https://hooves.kr/product/list.html?cate_no=26">Shirts</a>
- <a href="https://hooves.kr/product/list.html?cate_no=27">Bottoms</a>
- <a class="mobileOnly" href="https://hooves.kr/product/list.html?cate_no=28">ACC</a>
- <a href="https://hooves.kr/product/list.html?cate_no=51">Season Off</a>
+ <button data-cat="전체">전체</button>
+ <button data-cat="니트">니트</button>
+ <button data-cat="아우터">아우터</button>
+ <button data-cat="상의">상의</button>
+ <button data-cat="하의">하의</button>
+ <button data-cat="원피스">원피스</button>
 </div>
 <button class="tab" data-panel="Archive" aria-expanded="false" aria-controls="archive">
- <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M12 4v16M6 8h3"/></svg>Archive</button>
+ <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M12 4v16M6 8h3"/></svg>Looks</button>
 <div class="panel" id="archive" hidden>
- <a href="https://hooves.kr/archive/editorial.html?cate_no=53">Editorial</a>
- <a class="mobileOnly" href="https://hooves.kr/page/WORN_BY.html">Worn By</a>
- <small>After Rain · Looks</small>
+ <small style="border:0;margin:0;padding-top:8px">26 Winter</small>
 </div>
 <button class="tab" data-panel="Brand" aria-expanded="false" aria-controls="brand">
- <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 4h5M4 20h5M15 4h5M15 20h5M6.5 4v16M17.5 4v16M7 12h10"/></svg>Brand</button>
+ <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 20V4h6a4.5 4.5 0 0 1 0 9H7M13 13l5 7"/></svg>Brand</button>
 <div class="panel" id="brand" hidden>
- <a href="https://hooves.kr/page/about.html">About</a>
- <a href="https://hooves.kr/page/stockist.html">Stockist</a>
- <a href="https://hooves.kr/page/contact.html">Contact</a>
+ <a href="https://www.instagram.com/rense.kr/">Instagram</a>
+ <a href="https://rense.kr/board/product/list.html?board_no=6">고객센터</a>
 </div>
 <button class="tab" data-panel="Account" aria-expanded="false" aria-controls="account">
  <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="7" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Account</button>
 <div class="panel" id="account" hidden>
- <a href="https://hooves.kr/member/login.html">Sign In</a>
- <a href="https://hooves.kr/myshop/index.html">My Page</a>
+ <a href="https://rense.kr/member/login.html">로그인</a>
+ <a href="https://rense.kr/myshop/index.html">마이페이지</a>
 </div>
 <button class="tab" data-panel="Bag" aria-expanded="false" aria-controls="bag">
- <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 8h16l1 13H3zM8 10V6a4 4 0 0 1 8 0v4"/></svg>Bag</button>
+ <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 8h16l1 13H3zM8 10V6a4 4 0 0 1 8 0v4"/></svg>Bag<i id="bagN" aria-hidden="true"></i></button>
 <div class="panel" id="bag" hidden>
- <a href="https://hooves.kr/order/basket.html">View Bag</a>
 </div>
 </nav>
 </header>
-<footer><div><small id="chapter">FW 26 / Leather</small><h1>After <i>Rain</i></h1></div>
-<span id="caption">Oxblood Leather</span></footer>
+<div id="dots" role="group" aria-label="착장 선택"></div>
+<footer><div><h1>we wear<br>life</h1><p>매일 손이 가는 편안한 여성복</p></div>
+<a class="buy" id="buy" href="#item/1"><span><b id="caption"></b><small id="chapter"></small></span><em>상품 보기 →</em></a></footer>
+<section class="view" id="list" aria-label="상품 목록" inert></section>
+<section class="view" id="item" aria-label="상품 상세" inert></section>
+<div id="toast" role="status"></div>
 </main>
 
 <script>
@@ -273,7 +362,7 @@ for(const tab of tabs){
   if(e.key!=='ArrowDown')return
   e.preventDefault()
   openMenu(tab)
-  nav.querySelector('.panel:not([hidden]) a').focus()
+  nav.querySelector('.panel:not([hidden]) :is(a,button)')?.focus()
  }
 }
 nav.onpointerenter=()=>clearTimeout(leaveTimer)
@@ -285,13 +374,8 @@ nav.onfocusin=e=>{if(!gesture&&e.target.matches('.tab')&&e.target!==active&&!hov
 document.addEventListener('pointerdown',e=>{if(!nav.contains(e.target))dismiss()})
 mobile.onchange=()=>{gesture=null;blockClick=false;nav.classList.remove('dragging');dismiss()}
 
-const cuts=[
- {look:4,detail:0,title:'Oxblood Leather',alt:'버건디 가죽 재킷을 입은 모델'},
- {look:5,detail:5,title:'Ivory Knit',alt:'아이보리 터틀넥 니트를 입은 모델'},
- {look:6,detail:3,title:'Olive Field',alt:'올리브 파카를 입은 모델'},
- {look:1,detail:2,title:'In Detail',alt:'가죽 재킷 단독 컷'},
- {look:3,detail:1,title:'After Rain',alt:'비가 그친 거리를 걷는 데님 착장 모델'}
-]
+const cuts=[{"look": 0, "detail": 0, "title": "세일러 카라 모헤어 가디건", "alt": "세일러 카라 모헤어 가디건 착용 사진", "price": 89000, "id": 1, "dp": "50% 18%", "lp": "42% 20%"}, {"look": 1, "detail": 1, "title": "오트밀 터틀넥 스웨터", "alt": "오트밀 터틀넥 스웨터 착용 사진", "price": 72000, "id": 2, "dp": "50% 25%", "lp": "50% 30%"}, {"look": 2, "detail": 2, "title": "라벤더 하프집업 니트", "alt": "라벤더 하프집업 니트 착용 사진", "price": 78000, "id": 3, "dp": "50% 20%", "lp": "45% 10%"}, {"look": 3, "detail": 3, "title": "스트라이프 오버핏 티셔츠", "alt": "스트라이프 오버핏 티셔츠 착용 사진", "price": 48000, "id": 4, "dp": "50% 20%", "lp": "50% 40%"}, {"look": 4, "detail": 4, "title": "소매 배색 후드 집업 니트", "alt": "소매 배색 후드 집업 니트 착용 사진", "price": 98000, "id": 5, "dp": "50% 25%", "lp": "55% 20%"}]
+const src=(k,size)=>'/campaign/'+k+(size==='s'?'-480':'-960')+'.webp'
 const reduced=matchMedia('(prefers-reduced-motion: reduce)')
 const rail=$('.steps')
 let current=0,scrollFrame=0,waiting=0
@@ -301,7 +385,7 @@ function showLooks(){
   const b=document.createElement('button')
   const img=new Image()
   img.alt=''
-  img.src='/campaign/'+cut.look+(cut.look<4?'-480.webp':'-508.webp')
+  img.src=src('f'+(cut.look+1),'s')
   b.append(img,cut.title)
   b.onclick=()=>{dismiss(true);go(i)}
   archive.append(b)
@@ -322,7 +406,8 @@ for(const [i,cut] of cuts.entries()){
  for(const side of ['look','detail']){
   const pane=$('.'+side)
   const img=pane.children[i]||new Image()
-  img.className='frame'+(cut[side]===1?' product':'')+(side==='detail'&&i===1?' texture':'')
+  img.className='frame'
+  img.style.setProperty('--p',side==='look'?cut.lp:cut.dp)
   img.alt=side==='look'?cut.alt:''
   img.decoding=i===0?'auto':'async'
   if(i===0)img.style.visibility='visible'
@@ -346,13 +431,8 @@ function load(i,priority='auto'){
   if(side==='detail'&&mobile.matches)continue
   const img=frames[side][i]
   if(img.hasAttribute('src'))continue
-  const id=cuts[i][side]
   img.fetchPriority=priority
-  if(id<4){
-   img.sizes=side==='detail'?'58vw':'(max-width:760px) 100vw, 42vw'
-   img.srcset='/campaign/'+id+'-480.webp 480w, /campaign/'+id+'-768.webp 768w'
-  }
-  img.src='/campaign/'+id+(id<4?'-768.webp':'-508.webp')
+  img.src=src((side==='look'?'f':'c')+(i+1),'l')
  }
 }
 function present(index){
@@ -361,12 +441,15 @@ function present(index){
  clearTimeout(waiting)
  waiting=setTimeout(()=>load(wrap(index+1),'low'),1200)
  if(active?.dataset.panel==='Archive')showLooks()
- $('#chapter').textContent='FW 26   /   '+cut.title
+ $('#chapter').textContent=cut.price.toLocaleString('ko-KR')+'원'
+ $('#buy').href='#item/'+cut.id
+ dots.forEach((d,i)=>d.setAttribute('aria-current',String(i===index)))
  $('#caption').textContent=cut.title
  if(!reduced.matches)$('#caption').animate([{opacity:0,transform:'translateY(12px)'},{opacity:1,transform:'none'}],350)
 }
 // Repeat only the empty snap targets. All turns share the same decoded images.
 const count=cuts.length
+const dots=cuts.map((cut,i)=>{const d=document.createElement('button');d.ariaLabel=(i+1)+'번 착장, '+cut.title;d.innerHTML='<span>'+(i+1)+' / '+cuts.length+'</span><i></i>';d.onclick=()=>go(i);$('#dots').append(d);return d})
 const wrap=i=>((i%count)+count)%count
 for(let i=0;i<count*3;i++)rail.append(document.createElement('div'))
 function align(index){
@@ -458,6 +541,7 @@ document.addEventListener('keydown',e=>{
   if(e.key==='Escape'){e.preventDefault();dismiss(true)}
   return
  }
+ if(main.dataset.view!=='home'){if(e.key==='Escape')back();return}
  const destination={ArrowRight:current+1,ArrowDown:current+1,PageDown:current+1,
   ArrowLeft:current-1,ArrowUp:current-1,PageUp:current-1,Home:0,End:cuts.length-1}[e.key]
  if(typeof destination==='number'){e.preventDefault();go(destination)}
@@ -471,5 +555,104 @@ align(0)
 load(0,'high')
 present(0)
 queuePaint()
-
+// Shop: list, item and bag share one page. The hash keeps Back, refresh and links working.
+const P=[{"id": 1, "name": "세일러 카라 모헤어 가디건", "cat": "니트", "tone": "차콜", "hex": "#3f4144", "price": 89000, "a": "f1", "b": "c1", "fit": "top", "with": 9, "desc": "어깨를 넓게 덮는 카라가 포인트. 가볍고 따뜻해서 겉옷 안에도, 단독으로도 입기 좋습니다.", "size": "어깨 56cm, 가슴 60cm, 총장 58cm", "care": "모헤어 혼방. 찬물 단독 손세탁 후 눕혀서 말려 주세요."}, {"id": 2, "name": "오트밀 터틀넥 스웨터", "cat": "니트", "tone": "베이지", "hex": "#c5bbab", "price": 72000, "a": "f2", "b": "c2", "fit": "top", "with": 10, "desc": "도톰한 목선과 긴 소매. 손등까지 덮여 집에서도 밖에서도 편하게 입습니다.", "size": "어깨 58cm, 가슴 62cm, 총장 60cm", "care": "울 혼방. 드라이클리닝을 권장합니다."}, {"id": 3, "name": "라벤더 하프집업 니트", "cat": "니트", "tone": "라벤더", "hex": "#aaa6bd", "price": 78000, "a": "f3", "b": "c3", "fit": "top", "with": 8, "desc": "목까지 올려도, 살짝 내려도 예쁜 하프집업. 짧은 밑단이 다리를 길어 보이게 합니다.", "size": "어깨 54cm, 가슴 57cm, 총장 54cm", "care": "울 혼방. 찬물 단독 손세탁 후 눕혀서 말려 주세요."}, {"id": 4, "name": "스트라이프 오버핏 티셔츠", "cat": "상의", "tone": "네이비", "hex": "#27304f", "price": 48000, "a": "f4", "b": "c4", "fit": "top", "with": 9, "desc": "힘 있게 떨어지는 두께감. 데님 하나만 더하면 외출 준비가 끝납니다.", "size": "어깨 60cm, 가슴 61cm, 총장 68cm", "care": "면 100%. 세탁망에 넣어 찬물로 세탁해 주세요."}, {"id": 5, "name": "소매 배색 후드 집업 니트", "cat": "아우터", "tone": "브라운", "hex": "#40332d", "price": 98000, "a": "f5", "b": "c5", "fit": "top", "with": 4, "desc": "포근한 브러시드 니트에 아이보리 배색을 더한 집업. 간절기에는 겉옷으로 충분합니다.", "size": "어깨 59cm, 가슴 63cm, 총장 60cm", "care": "울 혼방. 드라이클리닝을 권장합니다."}, {"id": 6, "name": "크롭 필드 재킷", "cat": "아우터", "tone": "카키", "hex": "#6f6f53", "price": 110000, "a": "f6", "b": "", "fit": "top", "with": 4, "desc": "워싱한 면으로 만든 짧은 재킷. 밑단 끈으로 실루엣을 조절합니다.", "size": "어깨 57cm, 가슴 61cm, 총장 55cm", "care": "면 100%. 찬물로 단독 세탁해 주세요."}, {"id": 7, "name": "핀턱 코튼 원피스", "cat": "원피스", "tone": "아이보리", "hex": "#ded8cb", "price": 96000, "a": "f7", "b": "", "fit": "dress", "with": 1, "desc": "가슴의 잔주름과 밑단 프릴. 가디건을 걸치면 한겨울까지 입습니다.", "size": "어깨 42cm, 가슴 56cm, 총장 112cm", "care": "면 100%. 세탁망에 넣어 찬물로 세탁해 주세요."}, {"id": 8, "name": "클래식 레더 재킷", "cat": "아우터", "tone": "블랙", "hex": "#19191b", "price": 159000, "a": "f8", "b": "", "fit": "top", "with": 3, "desc": "각진 카라와 넉넉한 품. 입을수록 주름이 자연스러워집니다.", "size": "어깨 55cm, 가슴 60cm, 총장 60cm", "care": "합성 가죽. 젖은 천으로 닦아 그늘에서 말려 주세요."}, {"id": 9, "name": "네이비 플리스 와이드 팬츠", "cat": "하의", "tone": "네이비", "hex": "#27304f", "price": 66000, "a": "p1", "b": "", "fit": "bottom", "with": 1, "desc": "밑단이 자연스럽게 모이는 와이드 핏. 허리 전체가 밴딩이라 편합니다.", "size": "허리 32~42cm, 엉덩이 58cm, 총장 103cm", "care": "폴리에스터 혼방. 찬물 세탁, 건조기는 피해 주세요."}, {"id": 10, "name": "더스티 핑크 와이드 팬츠", "cat": "하의", "tone": "핑크", "hex": "#b98d90", "price": 65000, "a": "p2", "b": "", "fit": "bottom", "with": 2, "desc": "부드러운 저지 소재. 톤 다운된 핑크라 어떤 니트와도 잘 어울립니다.", "size": "허리 32~42cm, 엉덩이 57cm, 총장 102cm", "care": "면 혼방. 찬물 세탁, 건조기는 피해 주세요."}]
+const FIT={
+ top:['소매가 손등을 살짝 덮어요. 품이 넉넉해서 편하게 입어요.','엉덩이 윗선까지 내려와요. 소매 길이가 딱 좋아요.','골반에 걸리는 길이예요. 안에 티셔츠를 입어도 여유 있어요.','허리선 바로 아래까지 와요. 짧고 가볍게 떨어져요.'],
+ bottom:['신발 등을 덮어요. 굽 있는 신발과 잘 맞아요.','발등에 살짝 닿아요. 단화에 편하게 입어요.','복숭아뼈에 닿아요. 걸을 때 끌리지 않아요.','복숭아뼈가 보이는 길이예요. 양말과 함께 입기 좋아요.'],
+ dress:['발목 가까이 내려와요. 허리선은 자연스럽게 맞아요.','종아리 아래까지 와요. 움직이기 편해요.','종아리 중간까지 와요. 부츠와 잘 맞아요.','종아리 위쪽에서 끝나요. 양말과 함께 입기 좋아요.']}
+const HEIGHTS=[155,160,165,170],FREE=100000,FEE=3000
+const main=$('main'),won=n=>n.toLocaleString('ko-KR')+'원'
+let bag={},height=165,cat='전체',color='',listed=false
+try{bag=JSON.parse(sessionStorage.bag||'{}');height=+sessionStorage.height||165}catch{}
+const keep=()=>{try{sessionStorage.bag=JSON.stringify(bag);sessionStorage.height=height}catch{}}
+const el=(html)=>{const t=document.createElement('template');t.innerHTML=html.trim();return t.content.firstChild}
+const eta=()=>{const d=new Date();for(let n=2;n;){d.setDate(d.getDate()+1);if(d.getDay()%6)n--}return `${d.getMonth()+1}월 ${d.getDate()}일 ${'일월화수목금토'[d.getDay()]}요일`}
+const pic=(k,alt='',size='s')=>`<img src="${src(k,size)}" alt="${alt}" loading="lazy" decoding="async">`
+function drawList(){
+ const cats=['전체',...new Set(P.map(p=>p.cat))]
+ const inCat=P.filter(p=>cat==='전체'||p.cat===cat)
+ if(color&&!inCat.some(p=>p.tone===color))color=''
+ const found=inCat.filter(p=>!color||p.tone===color)
+ const tones=[...new Map(inCat.map(p=>[p.tone,p.hex]))]
+ $('#list').innerHTML=`<h2 tabindex="-1">${cat==='전체'?'전체 상품':cat}</h2>
+ <div class="bar">${cats.map(c=>`<button class="chip" data-cat="${c}" aria-pressed="${c===cat}">${c}</button>`).join('')}<span class="gap"></span>
+ ${tones.map(([t,h])=>`<button class="sw" data-color="${t}" aria-pressed="${t===color}" aria-label="${t}" title="${t}" style="background:${h}"></button>`).join('')}<span class="count" role="status">${found.length}개</span></div>
+ <div class="grid">${found.map(p=>`<div class="card"><a href="#item/${p.id}"><figure>${pic(p.a,p.name)}${p.b?pic(p.b):''}</figure><b>${p.name}</b><span>${won(p.price)}</span></a><button class="add" data-add="${p.id}" aria-label="${p.name} 가방에 담기">+</button></div>`).join('')}</div>
+ <p class="sample">상품과 가격은 시안을 위한 예시입니다.</p>`
+ listed=true
+}
+function drawItem(p){
+ const mate=P[p.with-1]
+ $('#item').innerHTML=`<div class="item"><div class="shots">${[p.b,p.a].filter(Boolean).map(k=>`<div class="shot">${pic(k,p.name,'l')}</div>`).join('')}</div>
+ <div class="info"><button class="back" data-back>← 이전 화면</button><h2 tabindex="-1">${p.name}</h2><p class="price">${won(p.price)}</p><p class="desc">${p.desc}</p>
+ <div class="fit"><h3>내 키로 보는 핏</h3><div class="bar">${HEIGHTS.map(h=>`<button class="chip" data-height="${h}" aria-pressed="${h===height}">${h}</button>`).join('')}</div><p id="fit" role="status"></p><small>FREE 사이즈. ${p.size}</small></div>
+ <div class="eta"><span>지금 주문하면</span><b>${eta()} 도착 예정</b></div>
+ <div class="cta"><button class="line" data-add="${p.id}">가방에 담기</button><button class="solid" data-now="${p.id}">바로 구매</button></div>
+ <div class="set"><a href="#item/${mate.id}" aria-label="${mate.name}">${pic(mate.a)}</a><span>함께 입은 상품<b>${mate.name}</b>${won(mate.price)}</span><button class="chip" data-set="${p.id},${mate.id}">세트로 담기</button></div>
+ <details><summary>소재와 세탁</summary><p>${p.care}</p></details><details><summary>배송과 교환</summary><p>${won(FREE)} 이상 무료배송, 미만은 ${won(FEE)}입니다. 받은 날부터 7일 안에 교환과 반품을 신청할 수 있습니다.</p></details>
+ <p class="sample">상품, 가격, 후기는 시안을 위한 예시입니다.</p></div></div>`
+ drawFit(p)
+}
+function drawFit(p){
+ $('#fit').textContent=`“${FIT[p.fit][HEIGHTS.indexOf(height)]}” ${height}cm 고객 예시 후기`
+ document.querySelectorAll('[data-height]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.height===height)))
+}
+function drawBag(){
+ const rows=P.filter(p=>bag[p.id]),n=rows.reduce((a,p)=>a+bag[p.id],0),sum=rows.reduce((a,p)=>a+bag[p.id]*p.price,0),left=FREE-sum
+ $('#bagN').textContent=n||''
+ $('#bag').innerHTML=n?`<p>${left>0?`${won(left)} 더 담으면 무료배송`:'무료배송으로 받을 수 있어요'}</p><div class="free"><i style="width:${Math.min(100,sum/FREE*100)}%"></i></div>
+ ${rows.map(p=>`<div class="row">${pic(p.a)}<div><b>${p.name}</b><div class="qty"><button data-q="${p.id},-1" aria-label="${p.name} 하나 빼기">−</button>${bag[p.id]}<button data-q="${p.id},1" aria-label="${p.name} 하나 더 담기">+</button></div></div><span>${won(p.price*bag[p.id])}</span></div>`).join('')}
+ <div class="sum"><span>${left>0?'배송비 포함':'합계'}</span><span>${won(sum+(left>0?FEE:0))}</span></div><button class="solid" data-order>주문하기</button>`
+ :`<p>아직 담은 상품이 없어요.</p><button class="solid" data-cat="전체">전체 상품 보기</button>`
+ keep()
+}
+let toastTimer
+function toast(text,action,label){
+ const t=$('#toast');t.replaceChildren(document.createTextNode(text))
+ if(action){const b=el(`<button>${label}</button>`);b.onclick=()=>{t.classList.remove('on');action()};t.append(b)}else t.append(el('<span>&nbsp;</span>'))
+ t.classList.add('on');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('on'),3600)
+}
+const openBag=()=>openMenu(tabs[4])
+function put(...ids){ids.forEach(i=>bag[i]=(bag[i]||0)+1);drawBag();toast(ids.length>1?'두 상품을 담았어요':'가방에 담았어요',openBag,'가방 보기')}
+let moves=0
+function route(first){
+ const [view,arg]=decodeURIComponent(location.hash.slice(1)).split('/')
+ const item=view==='item'&&P[arg-1],name=item?'item':view==='shop'?'shop':'home',was=main.dataset.view
+ if(name==='shop'){
+  const next=P.some(p=>p.cat===arg)?arg:'전체'
+  if(next!==cat||!listed){cat=next;drawList();$('#list').scrollTop=0}
+ }
+ if(item){drawItem(item);$('#item').scrollTop=0}
+ main.dataset.view=name
+ for(const [id,on] of [['#list',name==='shop'],['#item',name==='item']]){$(id).classList.toggle('on',on);$(id).inert=!on}
+ for(const n of [$('footer'),$('#dots')])n.inert=name!=='home'
+ dismiss()
+ if(!first&&name!=='home'&&name!==was)$(name==='item'?'#item h2':'#list h2').focus({preventScroll:true})
+ document.title=(item?item.name+' | ':name==='shop'?cat+' | ':'')+'RENSE 제안 시안'
+}
+const show=hash=>{if(location.hash===hash)dismiss();else{moves++;location.hash=hash}}
+function back(){if(moves>0){moves--;history.back()}else location.replace(main.dataset.view==='item'?'#shop/전체':'#')}
+main.addEventListener('click',e=>{
+ const link=e.target.closest('a[href^="#"]')
+ if(link){e.preventDefault();show(link.getAttribute('href'));return}
+ const b=e.target.closest('button');if(!b)return
+ const d=b.dataset
+ if(d.cat)show('#shop/'+d.cat)
+ else if('color' in d){color=color===d.color?'':d.color;drawList();$(`[data-color="${d.color}"]`)?.focus()}
+ else if(d.add)put(+d.add)
+ else if(d.set)put(...d.set.split(',').map(Number))
+ else if(d.now){if(!bag[d.now])bag[d.now]=1;drawBag();openBag()}
+ else if(d.height){height=+d.height;keep();drawFit(P[location.hash.split('/')[1]-1])}
+ else if('back' in d)back()
+ else if('order' in d){dismiss();toast('시안에서는 결제가 진행되지 않아요')}
+ else if(d.q){
+  const [id,n]=d.q.split(',').map(Number),old={...bag}
+  bag[id]+=n;if(!bag[id])delete bag[id];drawBag()
+  const again=$(`[data-q="${d.q}"]`);(again||tabs[4]).focus({preventScroll:true})
+  if(!bag[id])toast('상품을 뺐어요',()=>{bag=old;drawBag()},'되돌리기')
+ }
+})
+window.addEventListener('popstate',()=>route())
+drawBag();route(true)
 </script></html>

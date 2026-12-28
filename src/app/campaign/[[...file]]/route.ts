@@ -17,7 +17,7 @@ export async function GET(
   const { file } = await params;
   if (
     siteMode() !== "hooves" ||
-    (file && (file.length !== 1 || !/^([0-3]-(480|768)|[4-6]-508)\.webp$/.test(file[0])))
+    (file && (file.length !== 1 || !/^(f[1-8]|c[1-5]|p[12])-(480|960)\.webp$/.test(file[0])))
   ) {
     return new Response(null, { status: 404, headers });
   }
@@ -27,6 +27,8 @@ export async function GET(
   return new Response(new Uint8Array(data), {
     headers: {
       ...headers,
+      // List and item views reuse photos, so let the visitor's browser keep them.
+      ...(file && { "Cache-Control": "private, max-age=86400" }),
       "Content-Type": file ? "image/webp" : "text/html; charset=utf-8",
     },
   });

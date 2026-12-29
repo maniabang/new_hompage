@@ -1,40 +1,49 @@
-import { HeaderBar } from "@/components/HeaderBar";
-import { ThemeToggle } from "@/components/ThemeToggle";
+"use client";
+
+import { useEffect, useRef } from "react";
 import { navItems } from "@/data/nav";
+import { site } from "@/data/portfolio";
 
 export function Header() {
-  return (
-    <HeaderBar>
-      <div
-        className="mx-auto flex h-[var(--header-h)] items-center justify-center px-3 md:justify-between md:px-5"
-        style={{ maxWidth: "var(--page-max)" }}
-      >
-        <a
-          href="#top"
-          data-cursor="drop"
-          className="font-[family-name:var(--font-display)] text-[15px] font-bold tracking-[-0.02em] text-[var(--text)] md:hidden"
-        >
-          Portfolio
-        </a>
+  const barRef = useRef<HTMLSpanElement>(null);
 
-        <nav className="hidden items-center gap-10 md:flex" aria-label="주요 메뉴">
+  useEffect(() => {
+    let frame = 0;
+    const paint = () => {
+      frame = 0;
+      const root = document.documentElement;
+      const length = root.scrollHeight - window.innerHeight;
+      if (barRef.current)
+        barRef.current.style.transform = `scaleX(${length > 0 ? window.scrollY / length : 0})`;
+    };
+    const schedule = () => {
+      if (!frame) frame = requestAnimationFrame(paint);
+    };
+    schedule();
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", schedule);
+    };
+  }, []);
+
+  return (
+    <header className="header">
+      <span ref={barRef} className="header-progress" aria-hidden />
+      <div className="wrap flex h-full items-center justify-between">
+        <a href="#top" data-cursor="drop" className="text-[15px] font-bold">
+          {site.name}
+        </a>
+        <nav className="hidden items-center gap-9 md:flex" aria-label="주요 메뉴">
           {navItems.map((item) => (
-            <a
-              key={item.href}
-              href={item.href}
-              data-cursor="drop"
-              className="group relative font-[family-name:var(--font-display)] text-[13px] font-bold uppercase tracking-[0.16em] text-[var(--text)]/70 transition-colors duration-300 hover:text-[var(--text)]"
-            >
+            <a key={item.href} href={item.href} data-cursor="drop" className="header-link">
               {item.label}
-              <span className="absolute -bottom-1.5 left-1/2 h-[2px] w-0 -translate-x-1/2 rounded-full bg-[var(--accent)] transition-all duration-300 group-hover:w-full" />
             </a>
           ))}
         </nav>
-
-        <div className="hidden shrink-0 md:block">
-          <ThemeToggle />
-        </div>
       </div>
-    </HeaderBar>
+    </header>
   );
 }

@@ -1,53 +1,70 @@
+"use client";
+
+import { useEffect, useRef } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { skillGroups } from "@/data/portfolio";
-import { ScrollReveal } from "@/components/ScrollReveal";
-import { MobileCollapse } from "@/components/MobileCollapse";
 
+gsap.registerPlugin(ScrollTrigger);
+
+/** 다음 카드가 올라와 앞 카드를 덮고, 덮인 카드는 뒤로 물러난다 */
 export function Skills() {
+  const rootRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    const root = rootRef.current;
+    if (!root) return;
+    const mm = gsap.matchMedia(root);
+    mm.add(
+      "(min-width: 900px) and (min-height: 700px) and (prefers-reduced-motion: no-preference)",
+      () => {
+        const slots = gsap.utils.toArray<HTMLElement>("[data-skill]");
+        slots.slice(0, -1).forEach((slot, i) => {
+          gsap.to(slot.firstElementChild, {
+            scale: 0.9 + i * 0.025,
+            opacity: 0.35,
+            ease: "none",
+            scrollTrigger: {
+              trigger: slots[i + 1],
+              start: "top bottom",
+              end: "top 130px",
+              scrub: true,
+            },
+          });
+        });
+      },
+    );
+    return () => mm.revert();
+  }, []);
+
   return (
-    <section id="skills" className="px-3 py-10 sm:px-5 sm:py-20" aria-labelledby="skills-title">
-      <div className="mx-auto" style={{ maxWidth: "var(--page-max)" }}>
-        <ScrollReveal>
-          <h2
-            id="skills-title"
-            className="font-[family-name:var(--font-display)] text-[2rem] font-bold leading-tight tracking-[-0.03em] sm:text-5xl"
-          >
-            Skills
-          </h2>
-          <p className="mt-3 max-w-lg break-keep text-[15px] text-[var(--text-soft)] sm:text-lg">
-            실무에서 반복적으로 검증한 스택과 역할입니다.
-          </p>
-        </ScrollReveal>
-
-        <div className="mt-7 grid gap-3 md:mt-10 md:grid-cols-2 md:gap-5" data-stagger>
-          {skillGroups.map((group) => (
-            <div
-              key={group.title}
-              data-stagger-item
-              data-cursor="drop"
-              className="glass glass-interactive rounded-[var(--radius)] p-3.5 sm:p-6"
-            >
-              <h3 className="relative z-[1] font-[family-name:var(--font-display)] text-lg font-semibold sm:text-xl">
-                {group.title}
-              </h3>
-
-              <div className="relative z-[1] mt-3 flex flex-wrap gap-2 md:hidden" data-skill-chips>
-                {group.items.map((item) => (
-                  <span key={item.name} data-skill-chip className="chip">
-                    {item.name}
+    <section id="skills" ref={rootRef} className="section" aria-labelledby="skills-title">
+      <div className="wrap">
+        <h2 id="skills-title" className="title" data-rise>
+          Skills
+        </h2>
+        <p className="lead" data-rise>
+          실무에서 반복적으로 검증한 스택과 역할입니다.
+        </p>
+        <div className="skill-stack">
+          {skillGroups.map((group, i) => (
+            <div key={group.title} data-skill className="skill-slot">
+              <div className="skill-card">
+                <div className="skill-side">
+                  <span className="count">
+                    <b>{i + 1}</b> / {skillGroups.length}
                   </span>
-                ))}
-              </div>
-
-              <MobileCollapse moreLabel="설명 보기" lessLabel="설명 접기">
-                <ul className="relative z-[1] mt-4 space-y-3">
+                  <h3>{group.title}</h3>
+                </div>
+                <dl>
                   {group.items.map((item) => (
-                    <li key={item.name} className="border-t border-[var(--line)] pt-3 first:border-0 first:pt-0">
-                      <div className="text-base font-semibold text-[var(--text)]">{item.name}</div>
-                      <p className="mt-1 break-keep text-[15px] leading-relaxed text-[var(--text-soft)]">{item.desc}</p>
-                    </li>
+                    <div key={item.name}>
+                      <dt>{item.name}</dt>
+                      <dd>{item.desc}</dd>
+                    </div>
                   ))}
-                </ul>
-              </MobileCollapse>
+                </dl>
+              </div>
             </div>
           ))}
         </div>

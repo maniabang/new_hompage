@@ -1,7 +1,8 @@
 import { Header } from "@/components/Header";
 import { MobileTabBar } from "@/components/MobileTabBar";
 import { Hero } from "@/components/Hero";
-import { Experience } from "@/components/Experience";
+import { Marquee } from "@/components/Marquee";
+import { Work } from "@/components/Work";
 import { Skills } from "@/components/Skills";
 import { Interview } from "@/components/Interview";
 import { SideProjects } from "@/components/SideProjects";
@@ -11,9 +12,10 @@ export default function Home() {
   return (
     <>
       <Header />
-      <main className="flex-1 pb-[calc(5.5rem+env(safe-area-inset-bottom))] md:pb-0">
+      <main>
         <Hero />
-        <Experience />
+        <Marquee />
+        <Work />
         <Skills />
         <Interview />
         <SideProjects />

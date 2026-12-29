@@ -41,7 +41,7 @@ for (const port of [4341, 4342]) {
   for (const path of ["/cutdesk", "/api/workspace", "/api/assets", "/api/export", "/api/session", "/brand/thetent-icon.png"]) {
     await check(port, path, 404);
   }
-  for (const path of ["/icon", "/apple-icon", "/opengraph-image", "/twitter-image", "/favicon.svg"]) {
+  for (const path of ["/icon", "/apple-icon", "/opengraph-image", "/twitter-image", "/favicon.svg", "/api/visits"]) {
     await check(port, path, port === 4342 ? 200 : 404);
   }
 }

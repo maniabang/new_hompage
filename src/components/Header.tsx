@@ -3,6 +3,7 @@
 import { useEffect, useRef } from "react";
 import { navItems } from "@/data/nav";
 import { site } from "@/data/portfolio";
+import { Visitors } from "@/components/Visitors";
 
 export function Header() {
   const barRef = useRef<HTMLSpanElement>(null);
@@ -32,11 +33,12 @@ export function Header() {
   return (
     <header className="header">
       <span ref={barRef} className="header-progress" aria-hidden />
-      <div className="wrap flex h-full items-center justify-between">
+      <div className="wrap flex h-full items-center">
         <a href="#top" className="text-[15px] font-bold">
           {site.mark}
         </a>
-        <nav className="hidden items-center gap-9 md:flex" aria-label="주요 메뉴">
+        <Visitors />
+        <nav className="ml-auto hidden items-center gap-9 md:flex" aria-label="주요 메뉴">
           {navItems.map((item) => (
             <a key={item.href} href={item.href} className="header-link">
               {item.label}

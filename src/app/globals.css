@@ -288,6 +288,131 @@ body {
   line-height: 1.7;
 }
 
+/* Visitors */
+.visitors {
+  position: relative;
+  margin-left: 20px;
+}
+
+.visitors-pill {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 34px;
+  padding: 0 13px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: rgba(22, 25, 30, 0.72);
+  color: var(--soft);
+  font-size: 0.8125rem;
+  white-space: nowrap;
+  animation: visitors-in 0.7s var(--out);
+  transition: border-color 0.3s, color 0.3s;
+}
+
+.visitors-pill:is(:hover, [aria-expanded="true"]) {
+  border-color: var(--accent);
+  color: var(--text);
+}
+
+.visitors-pill b {
+  color: var(--text);
+}
+
+.visitors-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.visitors-panel {
+  position: absolute;
+  top: calc(100% + 12px);
+  left: 0;
+  width: 300px;
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  background: #14181d;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-10px) scale(0.97);
+  transform-origin: top left;
+  transition: opacity 0.25s, transform 0.45s var(--out), visibility 0.25s;
+}
+
+.visitors-panel[data-open="true"] {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+}
+
+.visitors-bars {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  margin-top: 18px;
+}
+
+.visitors-bars button {
+  color: var(--muted);
+  font-size: 0.75rem;
+  text-align: center;
+}
+
+.visitors-bars button[aria-pressed="true"] {
+  color: var(--text);
+}
+
+.visitors-bars button:disabled {
+  opacity: 0.5;
+}
+
+.visitors-track {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  height: 84px;
+  margin-bottom: 8px;
+  border-bottom: 1px solid var(--line);
+}
+
+.visitors-track i {
+  width: 18px;
+  border-radius: 4px 4px 0 0;
+  background: var(--accent);
+  opacity: 0.4;
+  transition: height 0.7s var(--out), opacity 0.2s;
+}
+
+.visitors-panel[data-open="false"] .visitors-track i {
+  height: 0 !important;
+}
+
+.visitors-bars button[aria-pressed="true"] i {
+  opacity: 1;
+}
+
+@keyframes visitors-in {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+}
+
+@media (max-width: 767px) {
+  .visitors {
+    margin-left: auto;
+  }
+
+  .visitors-panel {
+    right: 0;
+    left: auto;
+    transform-origin: top right;
+  }
+}
+
 /* Marquee */
 .marquee {
   overflow: hidden;

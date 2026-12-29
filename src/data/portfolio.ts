@@ -184,6 +184,7 @@ export const experiences: Experience[] = [
           "작업자·웹/MCP 요청 경로·상태·처리 이력을 조회하는 통합 운영 모니터와 Slack 잔액 경보를 구축하고, 생성 실패·누락 환불의 복구 흐름 안정화",
           "웹·워커 분리, 중복 실행 방지, 실패 복구·장애 모니터링을 통해 AI 영상 생성 서버의 운영 안정성 개선",
         ],
+        link: { label: "thetent.ai", href: "https://www.thetent.ai/kr" },
       },
       {
         title: "AIHOW 고입 준비 서비스",

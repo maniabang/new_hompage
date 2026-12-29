@@ -161,7 +161,6 @@ export function Work() {
               <button
                 key={exp.company}
                 type="button"
-                data-cursor="drop"
                 aria-pressed={company === i}
                 onClick={() => go(firstOf[i])}
               >
@@ -200,7 +199,6 @@ export function Work() {
                     </div>
                     <button
                       type="button"
-                      data-cursor="drop"
                       className="btn mt-6"
                       aria-haspopup="dialog"
                       aria-label={`${project.title} 자세히 보기`}
@@ -228,7 +226,6 @@ export function Work() {
             <button
               type="button"
               className="round"
-              data-cursor="drop"
               aria-label="이전 프로젝트"
               disabled={active === 0}
               onClick={() => go(active - 1)}
@@ -238,7 +235,6 @@ export function Work() {
             <button
               type="button"
               className="round"
-              data-cursor="drop"
               aria-label="다음 프로젝트"
               disabled={active === slides.length - 1}
               onClick={() => go(active + 1)}

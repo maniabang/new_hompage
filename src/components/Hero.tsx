@@ -20,7 +20,7 @@ export function Hero() {
       gsap
         .timeline({ defaults: { ease: "expo.out" } })
         .from("[data-hero='photo']", { scale: 1.25, autoAlpha: 0, duration: 1.8 })
-        .from("[data-hero='letter']", { yPercent: 115, duration: 1.3, stagger: 0.09 }, 0.15)
+        .from("[data-hero='letter']", { yPercent: 115, duration: 1.3, stagger: 0.06 }, 0.15)
         .from("[data-hero='rise']", { y: 34, autoAlpha: 0, duration: 1.1, stagger: 0.1 }, 0.55);
 
       gsap
@@ -35,9 +35,9 @@ export function Hero() {
           0,
         )
         .fromTo("[data-hero='zoom']", { scale: 1.02 }, { scale: 1.22, duration: 1 }, 0)
-        .to("[data-hero='name']", { yPercent: -70, duration: 1 }, 0)
+        .to("[data-hero='title']", { yPercent: -70, duration: 1 }, 0)
         .to("[data-hero='side']", { y: -130, autoAlpha: 0, duration: 0.55 }, 0)
-        .to("[data-hero='name']", { autoAlpha: 0, duration: 0.4 }, 0.6);
+        .to("[data-hero='title']", { autoAlpha: 0, duration: 0.4 }, 0.6);
     });
     return () => mm.revert();
   }, []);
@@ -62,30 +62,31 @@ export function Hero() {
         </div>
 
         <div className="wrap hero-body">
-          <p className="hero-name" data-hero="name" aria-label={site.brand}>
-            {[...site.brand].map((letter, i) => (
-              <span key={i} className="hero-mask" aria-hidden>
-                <span data-hero="letter" className="inline-block">
-                  {letter}
-                </span>
+          <h1 className="hero-title" data-hero="title" aria-label={site.headline.join(" ")}>
+            {site.headline.map((line) => (
+              <span key={line} className="block" aria-hidden>
+                {[...line].map((letter, i) => (
+                  <span key={i} className="hero-mask">
+                    <span data-hero="letter" className="inline-block whitespace-pre">
+                      {letter}
+                    </span>
+                  </span>
+                ))}
               </span>
             ))}
-          </p>
+          </h1>
           <div data-hero="side" className="hero-side">
             <p data-hero="rise" className="eyebrow">
               {site.role}
             </p>
-            <h1 data-hero="rise" className="hero-headline">
-              {site.headline}
-            </h1>
             <p data-hero="rise" className="hero-desc">
               {site.description}
             </p>
             <div data-hero="rise" className="mt-7 flex gap-3">
-              <a href="#work" data-cursor="drop" className="btn btn-solid">
+              <a href="#work" className="btn btn-solid">
                 경력 보기
               </a>
-              <a href="#contact" data-cursor="drop" className="btn">
+              <a href="#contact" className="btn">
                 Contact
               </a>
             </div>

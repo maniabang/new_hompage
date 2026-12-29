@@ -1,8 +1,7 @@
 export const site = {
-  name: "이광훈",
+  mark: "PM × Developer",
   role: "PM · 개발자 · 프로젝트 오너",
-  brand: "이광훈",
-  headline: "문제를 정의하고, 제품으로 끝까지 만듭니다",
+  headline: ["기획하고,", "직접 만듭니다"],
   description:
     "사용자 문제를 제품의 방향으로 바꾸고, 기획부터 설계·개발·검증까지 직접 연결하는 PM이자 개발자입니다.",
   githubUrl: "https://github.com/maniabang",

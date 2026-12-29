@@ -46,6 +46,7 @@ for (const port of [4341, 4342]) {
   }
 }
 const home = await (await check(4342, "/?hooves=true", 200)).text();
-assert.match(home, /<title>이광훈/);
+assert.match(home, /<title>기획하고, 직접 만듭니다/);
+assert.ok(!home.includes("이광훈"));
 for (const id of ["work", "skills", "projects", "contact"]) assert.ok(home.includes('id="' + id + '"'), id);
 console.log("PASS: two modes, query isolation, campaign files, removed workspace");

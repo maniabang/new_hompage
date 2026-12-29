@@ -138,19 +138,18 @@ export function PhoneCarousel({ images, title }: { images: readonly string[]; ti
         ))}
       </div>
       <div className="phones-bar">
-        <button type="button" className="round" data-cursor="drop" aria-label="이전 화면" onClick={() => turnRef.current(-1)}>
+        <button type="button" className="round" aria-label="이전 화면" onClick={() => turnRef.current(-1)}>
           ←
         </button>
         <p className="count">
           <b>{index + 1}</b> / {count}
         </p>
-        <button type="button" className="round" data-cursor="drop" aria-label="다음 화면" onClick={() => turnRef.current(1)}>
+        <button type="button" className="round" aria-label="다음 화면" onClick={() => turnRef.current(1)}>
           →
         </button>
         <button
           type="button"
           className="round motion-reduce:hidden"
-          data-cursor="drop"
           aria-label={playing ? "자동 넘김 멈추기" : "자동 넘김 시작"}
           onClick={() => {
             playRef.current(!playing);

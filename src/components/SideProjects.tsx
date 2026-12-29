@@ -28,7 +28,6 @@ export function SideProjects() {
                 href={project.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                data-cursor="drop"
                 className="btn mt-7"
               >
                 GitHub ↗

@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import { Roboto, Noto_Sans_KR } from "next/font/google";
+import { Analytics } from "@vercel/analytics/next";
 import "../globals.css";
 import { site } from "@/data/portfolio";
-import { CursorFX } from "@/components/CursorFX";
 import { ScrollProvider } from "@/components/ScrollProvider";
 
 const roboto = Roboto({
@@ -17,8 +17,10 @@ const noto = Noto_Sans_KR({
   weight: ["400", "500", "700", "900"],
 });
 
+const title = `${site.headline.join(" ")} — ${site.role}`;
+
 export const metadata: Metadata = {
-  title: `${site.name} — ${site.role}`,
+  title,
   description: site.description,
   metadataBase: new URL("https://kwanghoon.dev"),
   icons: {
@@ -26,17 +28,17 @@ export const metadata: Metadata = {
     apple: [{ url: "/apple-icon" }],
   },
   openGraph: {
-    title: `${site.name} — ${site.role}`,
+    title,
     description: site.description,
     type: "website",
     url: "https://kwanghoon.dev",
-    siteName: site.name,
+    siteName: site.mark,
     locale: "ko_KR",
-    images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: `${site.name} Portfolio` }],
+    images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: title }],
   },
   twitter: {
     card: "summary_large_image",
-    title: `${site.name} — ${site.role}`,
+    title,
     description: site.description,
     images: ["/twitter-image"],
   },
@@ -58,9 +60,10 @@ export default function RootLayout({
   return (
     <html lang="ko" className={`${roboto.variable} ${noto.variable} antialiased`}>
       <body>
-        <CursorFX />
         {children}
         <ScrollProvider />
+        {/* 방문자 집계. 주소가 Vercel 서버에만 있어 로컬에서는 넣지 않는다 */}
+        {process.env.VERCEL ? <Analytics /> : null}
       </body>
     </html>
   );

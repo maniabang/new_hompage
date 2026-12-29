@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 
-export const alt = "이광훈 — 프론트엔드 개발자 | kwanghoon.dev";
+export const alt = "기획하고, 직접 만듭니다 — PM · 개발자 · 프로젝트 오너";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -40,7 +40,7 @@ export default function OpenGraphImage() {
               background: "#3ecfba",
             }}
           />
-          kwanghoon.dev
+          PM × Developer
         </div>
 
         <div style={{ display: "flex", flexDirection: "column", gap: 18 }}>
@@ -55,13 +55,13 @@ export default function OpenGraphImage() {
               color: "transparent",
             }}
           >
-            이광훈
+            기획하고, 직접 만듭니다
           </div>
           <div style={{ fontSize: 36, fontWeight: 600, color: "#e8eef4", letterSpacing: -1 }}>
-            프론트엔드 개발자
+            PM · 개발자 · 프로젝트 오너
           </div>
           <div style={{ fontSize: 26, color: "#a8b4c0", maxWidth: 820, lineHeight: 1.45 }}>
-            실시간 제품의 속도와 구조를 설계합니다
+            기획부터 설계·개발·검증까지 직접 연결합니다
           </div>
         </div>
 

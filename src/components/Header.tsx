@@ -33,12 +33,12 @@ export function Header() {
     <header className="header">
       <span ref={barRef} className="header-progress" aria-hidden />
       <div className="wrap flex h-full items-center justify-between">
-        <a href="#top" data-cursor="drop" className="text-[15px] font-bold">
-          {site.name}
+        <a href="#top" className="text-[15px] font-bold">
+          {site.mark}
         </a>
         <nav className="hidden items-center gap-9 md:flex" aria-label="주요 메뉴">
           {navItems.map((item) => (
-            <a key={item.href} href={item.href} data-cursor="drop" className="header-link">
+            <a key={item.href} href={item.href} className="header-link">
               {item.label}
             </a>
           ))}

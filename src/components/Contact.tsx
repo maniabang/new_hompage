@@ -46,13 +46,12 @@ export function Contact() {
           href={site.githubUrl}
           target="_blank"
           rel="noopener noreferrer"
-          data-cursor="drop"
           className="btn btn-solid btn-large"
         >
           GitHub에서 보기 ↗
         </a>
         <p className="mt-24 text-sm text-[var(--muted)]">
-          © {new Date().getFullYear()} {site.name}
+          © {new Date().getFullYear()} {site.mark}
         </p>
       </div>
     </section>

@@ -47,7 +47,6 @@ export function MobileTabBar() {
       <div className="pointer-events-auto mx-auto flex max-w-md items-stretch gap-1 rounded-[28px] border border-[var(--line)] bg-[rgba(22,25,30,0.72)] p-1.5 shadow-[0_12px_40px_rgba(0,0,0,0.5)] backdrop-blur-[28px] saturate-[1.45] [-webkit-backdrop-filter:blur(28px)_saturate(1.45)]">
         <a
           href="#top"
-          data-cursor="drop"
           aria-current={active === "top" ? "page" : undefined}
           className={`flex min-w-0 flex-1 flex-col items-center justify-center gap-0.5 rounded-3xl px-1 py-2 text-[11px] font-bold tracking-wide transition ${
             active === "top"
@@ -65,7 +64,6 @@ export function MobileTabBar() {
             <a
               key={item.href}
               href={item.href}
-              data-cursor="drop"
               aria-current={isActive ? "page" : undefined}
               className={`flex min-w-0 flex-1 flex-col items-center justify-center gap-0.5 rounded-3xl px-1 py-2 text-[11px] font-bold tracking-wide transition ${
                 isActive

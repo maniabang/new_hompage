@@ -417,7 +417,7 @@ export const experiences: Experience[] = [
 
 export const sideProjects = [
   {
-    title: "MatchMate Cursor App",
+    title: "MatchMate 데이팅 앱",
     status: "개발 중",
     summary:
       "소개팅 기반 매칭 플랫폼. Next.js PWA로 Supabase 인증과 실시간 기능을 포함한 실사용 수준 서비스를 구현 중입니다.",

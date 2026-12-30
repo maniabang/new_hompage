@@ -1,9 +1,9 @@
 export const site = {
   mark: "PM × Developer",
   role: "PM · 개발자 · 프로젝트 오너",
-  headline: ["기획하고,", "직접 만듭니다"],
+  headline: ["0에서 1을,", "직접 만듭니다"],
   description:
-    "사용자 문제를 제품의 방향으로 바꾸고, 기획부터 설계·개발·검증까지 직접 연결하는 PM이자 개발자입니다.",
+    "스타트업에서 0→1 제품을 기획부터 출시·운영까지 직접 만드는 PM이자 프론트엔드 개발자입니다.",
   githubUrl: "https://github.com/maniabang",
   // email: "madmanno@naver.com",
   ogImage: "/opengraph-image",
@@ -12,7 +12,7 @@ export const site = {
 export const interviews = [
   {
     q: "어떤 일을 하는 사람인가요?",
-    a: "문제를 정의하고 제품의 방향을 정한 뒤, 실제 사용자가 만나는 화면까지 연결합니다. PM으로 우선순위와 사용자 경험을 설계하면서도 Next.js·TypeScript로 핵심 기능을 직접 구현하고 검증하는 프로젝트 오너입니다.",
+    a: "스타트업에서 아직 없던 제품을 0→1로 만드는 사람입니다. theTent의 영상 제작 스튜디오를 기획해 출시·운영하고 있고, AIHOW 고입 서비스는 첫 커밋부터 직접 만들었습니다. 문제를 정의하고 제품의 방향을 정한 뒤, 실제 사용자가 만나는 화면까지 연결합니다. PM으로 우선순위와 사용자 경험을 설계하면서도 Next.js·TypeScript로 핵심 기능을 직접 구현하고 검증하는 프로젝트 오너입니다.",
   },
   {
     q: "일에서 가장 중요하게 생각하는 것은?",
@@ -52,6 +52,10 @@ export const skillGroups = [
         name: "Three.js · Konva",
         desc: "프리비즈와 편집 작업에서 공간·캔버스 기반 인터랙션을 제품 흐름에 연결했습니다.",
       },
+      {
+        name: "Vue.js",
+        desc: "Vue 2 포털을 Next.js 15로 전환하는 작업에 참여해 Lighthouse 점수를 78에서 98로 높였습니다.",
+      },
     ],
   },
   {
@@ -81,6 +85,10 @@ export const skillGroups = [
         name: "Radix UI",
         desc: "접근성 있는 프리미티브로 대시보드·어드민 인터랙션을 구성했습니다.",
       },
+      {
+        name: "GSAP · Lottie",
+        desc: "랜딩과 학습 화면의 스크롤·전환 모션을 반응형으로 구현했습니다.",
+      },
     ],
   },
   {
@@ -101,6 +109,31 @@ export const skillGroups = [
       {
         name: "Supabase",
         desc: "인증·Postgres·RLS·생성 작업·크레딧 원장을 연결하고, 공동 제작의 원본 접근 권한·검수 승인·데이터 복구 정책을 구현했습니다.",
+      },
+      {
+        name: "PostgreSQL · Prisma",
+        desc: "고입 준비 서비스의 학교·자소서·면접 데이터를 모델링하고 스키마와 마이그레이션을 관리했습니다.",
+      },
+    ],
+  },
+  {
+    title: "AI·결제",
+    items: [
+      {
+        name: "MCP",
+        desc: "외부 AI 도구에서 컷 설정·에셋 재사용·생성 요청까지 이어지는 서버를 만들고 로컬 Blender와 연결했습니다.",
+      },
+      {
+        name: "Gemini · OpenAI",
+        desc: "자소서 분석, 근거 기반 질문 생성, 음성 모의면접과 결과 리포트에 적용했습니다.",
+      },
+      {
+        name: "Claude Code",
+        desc: "구현·테스트·리뷰에 일상적으로 활용하고, 결과는 테스트와 실제 화면으로 직접 검증합니다.",
+      },
+      {
+        name: "PortOne · PayPal",
+        desc: "결제·구독 흐름과 구독·취소 웹훅을 연동해 서비스의 이용 상태와 동기화했습니다.",
       },
     ],
   },
@@ -172,6 +205,7 @@ export const experiences: Experience[] = [
           "Stripe · PortOne",
         ],
         achievements: [
+          "영상 제작 스튜디오를 0→1로 기획·개발해 실제 서비스로 출시하고 운영",
           "복수의 이미지·영상 생성 기술을 공통 작업 규격으로 추상화한 자체 모델 오케스트레이션 엔진 설계·구현",
           "촬영표·시나리오·원본 영상·에셋·생성 결과를 컷 단위로 연결하고, 편집·견적 확인·생성·검수·다운로드를 한 작업 흐름으로 제품화",
           "MCP에서 컷 프롬프트·설정 저장, 보관함 에셋 재사용, 참조 준비 확인과 사용자 승인 후 생성 요청까지 이어지는 경로를 구현해 반복적인 화면 조작 축소",
@@ -189,7 +223,7 @@ export const experiences: Experience[] = [
       {
         title: "AIHOW 고입 준비 서비스",
         summary:
-          "학생의 학교 선택부터 자소서 분석, 3인 패널 모의면접, 결과 확인까지 이어지는 AI 기반 고입 준비 서비스를 제품 오너로 설계하고 개발하고 있습니다.",
+          "0→1 단계부터 기획과 개발을 맡은 제품입니다. 학생의 학교 선택부터 자소서 분석, 3인 패널 모의면접, 결과 확인까지 이어지는 AI 기반 고입 준비 서비스를 제품 오너로 설계하고 개발하고 있습니다.",
         stack: ["Next.js 16", "React 19", "TypeScript", "Supabase", "Prisma", "Google Gemini", "OpenAI", "Tailwind CSS 4", "GSAP"],
         achievements: [
           "학생·어드민·슈퍼어드민의 역할과 핵심 제품 흐름 정의",

@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 
-export const alt = "기획하고, 직접 만듭니다 — PM · 개발자 · 프로젝트 오너";
+export const alt = "0에서 1을, 직접 만듭니다 — PM · 개발자 · 프로젝트 오너";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -55,7 +55,7 @@ export default function OpenGraphImage() {
               color: "transparent",
             }}
           >
-            기획하고, 직접 만듭니다
+            0에서 1을, 직접 만듭니다
           </div>
           <div style={{ fontSize: 36, fontWeight: 600, color: "#e8eef4", letterSpacing: -1 }}>
             PM · 개발자 · 프로젝트 오너

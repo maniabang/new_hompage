@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 
-export const alt = "0에서 1을, 직접 만듭니다 — PM · 개발자 · 프로젝트 오너";
+export const alt = "0에서 1을, 직접 만듭니다 — 프론트엔드 · 풀스택 개발자";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -40,7 +40,7 @@ export default function OpenGraphImage() {
               background: "#3ecfba",
             }}
           />
-          PM × Developer
+          Full-stack Developer
         </div>
 
         <div style={{ display: "flex", flexDirection: "column", gap: 18 }}>
@@ -58,7 +58,7 @@ export default function OpenGraphImage() {
             0에서 1을, 직접 만듭니다
           </div>
           <div style={{ fontSize: 36, fontWeight: 600, color: "#e8eef4", letterSpacing: -1 }}>
-            PM · 개발자 · 프로젝트 오너
+            프론트엔드 · 풀스택 개발자
           </div>
           <div style={{ fontSize: 26, color: "#a8b4c0", maxWidth: 820, lineHeight: 1.45 }}>
             기획부터 설계·개발·검증까지 직접 연결합니다
